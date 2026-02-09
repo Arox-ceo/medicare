@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MediCare | Sistem Pengunjung Multi-User</title>
+    <title>Lazuardi GCS RS | Sistem Pasien</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* ===== VARIABLES & RESET ===== */
@@ -51,11 +51,22 @@
             padding: 0 16px;
         }
 
-        @media (min-width: 640px) { .container { max-width: 640px; padding: 0 20px; } }
-        @media (min-width: 768px) { .container { max-width: 768px; padding: 0 24px; } }
-        @media (min-width: 1024px) { .container { max-width: 1024px; padding: 0 32px; } }
-        @media (min-width: 1280px) { .container { max-width: 1280px; padding: 0 40px; } }
-        @media (min-width: 1536px) { .container { max-width: 1536px; } }
+        /* Mobile First - Default for small screens */
+        @media (min-width: 640px) {
+            .container { max-width: 640px; padding: 0 20px; }
+        }
+        @media (min-width: 768px) {
+            .container { max-width: 768px; padding: 0 24px; }
+        }
+        @media (min-width: 1024px) {
+            .container { max-width: 1024px; padding: 0 32px; }
+        }
+        @media (min-width: 1280px) {
+            .container { max-width: 1280px; padding: 0 40px; }
+        }
+        @media (min-width: 1536px) {
+            .container { max-width: 1536px; }
+        }
 
         /* ===== LOGIN PAGE ===== */
         .auth-page {
@@ -77,8 +88,11 @@
             animation: fadeIn 0.5s ease-out;
         }
 
+        /* Tablet & Desktop adjustments for login */
         @media (min-width: 768px) {
-            .auth-container { padding: 48px 40px; }
+            .auth-container {
+                padding: 48px 40px;
+            }
         }
 
         .auth-header {
@@ -111,46 +125,6 @@
             font-size: 14px;
         }
 
-        /* User Role Selector */
-        .user-role-selector {
-            margin-bottom: 24px;
-        }
-
-        .role-buttons {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .role-btn {
-            padding: 12px;
-            border: 2px solid var(--gray-light);
-            background: white;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: var(--transition);
-            font-weight: 500;
-            text-align: center;
-        }
-
-        .role-btn:hover {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .role-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .role-btn i {
-            display: block;
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
         .form-group {
             margin-bottom: 20px;
         }
@@ -177,8 +151,12 @@
             background: var(--light);
         }
 
+        /* Mobile touch-friendly inputs */
         @media (max-width: 640px) {
-            .form-input { padding: 16px 50px 16px 16px; font-size: 16px; }
+            .form-input {
+                padding: 16px 50px 16px 16px;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
         }
 
         .form-input:focus {
@@ -196,6 +174,7 @@
             color: var(--gray);
             cursor: pointer;
             padding: 8px;
+            touch-action: manipulation; /* Better mobile touch */
         }
 
         .btn {
@@ -213,8 +192,12 @@
             width: 100%;
         }
 
+        /* Mobile button sizing */
         @media (max-width: 640px) {
-            .btn { padding: 18px; min-height: 56px; }
+            .btn {
+                padding: 18px;
+                min-height: 56px; /* Better touch target */
+            }
         }
 
         .btn-primary {
@@ -227,6 +210,10 @@
             box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
         }
 
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
         .auth-footer {
             text-align: center;
             color: var(--gray);
@@ -234,34 +221,6 @@
             padding-top: 20px;
             border-top: 1px solid var(--gray-light);
             margin-top: 24px;
-        }
-
-        .user-list {
-            background: var(--light);
-            border-radius: 10px;
-            padding: 16px;
-            margin-top: 20px;
-            font-size: 13px;
-        }
-
-        .user-list h4 {
-            margin-bottom: 12px;
-            color: var(--dark);
-            font-size: 14px;
-        }
-
-        .user-list ul {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 8px;
-        }
-
-        .user-list li {
-            padding: 6px 10px;
-            background: white;
-            border-radius: 6px;
-            border: 1px solid var(--gray-light);
         }
 
         /* ===== MAIN APP ===== */
@@ -278,6 +237,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            backdrop-filter: blur(10px);
         }
 
         .header-content {
@@ -288,9 +248,15 @@
             gap: 16px;
         }
 
+        /* Mobile header adjustments */
         @media (max-width: 640px) {
-            .header { padding: 12px 0; }
-            .header-content { gap: 12px; }
+            .header {
+                padding: 12px 0;
+            }
+            
+            .header-content {
+                gap: 12px;
+            }
         }
 
         .logo {
@@ -315,9 +281,15 @@
             color: var(--primary);
         }
 
+        /* Mobile logo */
         @media (max-width: 640px) {
-            .logo h1 { font-size: 20px; }
-            .logo i { font-size: 24px; }
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .logo i {
+                font-size: 24px;
+            }
         }
 
         .user-menu {
@@ -335,8 +307,11 @@
             border-radius: 10px;
         }
 
+        /* Hide user info on very small screens */
         @media (max-width: 480px) {
-            .user-info .user-text { display: none; }
+            .user-info .user-text {
+                display: none;
+            }
         }
 
         .user-avatar {
@@ -352,17 +327,13 @@
             font-size: 14px;
         }
 
+        /* Tablet avatar sizing */
         @media (min-width: 768px) {
-            .user-avatar { width: 40px; height: 40px; font-size: 16px; }
-        }
-
-        .user-role-badge {
-            background: var(--primary);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
         }
 
         .btn-logout {
@@ -380,40 +351,21 @@
             white-space: nowrap;
         }
 
+        /* Mobile logout button */
         @media (max-width: 640px) {
-            .btn-logout { padding: 10px 16px; font-size: 14px; }
-            .btn-logout span { display: none; }
+            .btn-logout {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+            
+            .btn-logout span {
+                display: none;
+            }
         }
 
         /* ===== MAIN CONTENT ===== */
         .main-content {
             padding: 24px 0 40px;
-        }
-
-        /* Permission Notice */
-        .permission-notice {
-            background: linear-gradient(135deg, var(--warning), #fbbf24);
-            color: white;
-            padding: 16px 24px;
-            border-radius: var(--border-radius);
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: var(--card-shadow);
-        }
-
-        .permission-notice i {
-            font-size: 24px;
-        }
-
-        /* Role-based sections */
-        .role-section {
-            display: none;
-        }
-
-        .role-section.active {
-            display: block;
         }
 
         /* STATS GRID - Responsive */
@@ -424,11 +376,19 @@
             margin-bottom: 32px;
         }
 
+        /* Mobile stats */
         @media (max-width: 640px) {
-            .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
         }
+
+        /* Tablet stats */
         @media (min-width: 640px) and (max-width: 1024px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .stat-card {
@@ -443,8 +403,12 @@
             border: 1px solid var(--gray-light);
         }
 
+        /* Mobile stat card */
         @media (max-width: 640px) {
-            .stat-card { padding: 16px; gap: 12px; }
+            .stat-card {
+                padding: 16px;
+                gap: 12px;
+            }
         }
 
         .stat-card:hover {
@@ -464,13 +428,18 @@
             flex-shrink: 0;
         }
 
+        /* Mobile icon sizing */
         @media (max-width: 640px) {
-            .stat-icon { width: 48px; height: 48px; font-size: 20px; }
+            .stat-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
         }
 
         .stat-content {
             flex: 1;
-            min-width: 0;
+            min-width: 0; /* Prevent overflow */
         }
 
         .stat-value {
@@ -478,10 +447,15 @@
             font-weight: 700;
             color: var(--dark);
             line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
+        /* Mobile stat value */
         @media (max-width: 640px) {
-            .stat-value { font-size: 22px; }
+            .stat-value {
+                font-size: 22px;
+            }
         }
 
         .stat-label {
@@ -497,11 +471,22 @@
             gap: 24px;
         }
 
+        /* Desktop layout */
         @media (min-width: 1024px) {
-            .dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+            .dashboard {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
         }
+
+        /* Tablet layout */
         @media (min-width: 768px) and (max-width: 1024px) {
-            .dashboard { display: flex; flex-direction: column; gap: 24px; }
+            .dashboard {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
         }
 
         /* CARDS */
@@ -513,13 +498,26 @@
             transition: var(--transition);
             border: 1px solid var(--gray-light);
             width: 100%;
-            overflow: hidden;
+            overflow: hidden; /* Prevent content overflow */
         }
 
-        @media (max-width: 640px) { .card { padding: 20px 16px; } }
-        @media (min-width: 768px) { .card { padding: 28px; } }
+        /* Mobile card padding */
+        @media (max-width: 640px) {
+            .card {
+                padding: 20px 16px;
+            }
+        }
 
-        .card:hover { box-shadow: var(--card-shadow-hover); }
+        /* Tablet card padding */
+        @media (min-width: 768px) {
+            .card {
+                padding: 28px;
+            }
+        }
+
+        .card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
 
         .card-header {
             display: flex;
@@ -541,11 +539,17 @@
             gap: 12px;
         }
 
+        /* Mobile card title */
         @media (max-width: 640px) {
-            .card-title { font-size: 18px; gap: 10px; }
+            .card-title {
+                font-size: 18px;
+                gap: 10px;
+            }
         }
 
-        .card-title i { color: var(--primary); }
+        .card-title i {
+            color: var(--primary);
+        }
 
         /* ===== FORM STYLES ===== */
         .form-section {
@@ -564,6 +568,7 @@
             gap: 10px;
         }
 
+        /* Responsive form layout */
         .form-row {
             display: flex;
             flex-direction: column;
@@ -571,8 +576,13 @@
             margin-bottom: 16px;
         }
 
+        /* Desktop form layout */
         @media (min-width: 768px) {
-            .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+            .form-row {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
         }
 
         .form-label-enhanced {
@@ -602,8 +612,12 @@
             background: var(--light);
         }
 
+        /* Mobile input sizing */
         @media (max-width: 640px) {
-            .form-input-enhanced { padding: 16px; font-size: 16px; }
+            .form-input-enhanced {
+                padding: 16px;
+                font-size: 16px;
+            }
         }
 
         .form-input-enhanced:focus {
@@ -641,52 +655,6 @@
             line-height: 1.5;
         }
 
-        /* FEEDBACK FORM STYLES */
-        .rating-stars {
-            display: flex;
-            gap: 8px;
-            margin: 12px 0;
-        }
-
-        .star {
-            font-size: 28px;
-            color: var(--gray-light);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .star:hover,
-        .star.active {
-            color: var(--warning);
-        }
-
-        .feedback-categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            margin: 16px 0;
-        }
-
-        .category-btn {
-            padding: 12px;
-            border: 2px solid var(--gray-light);
-            background: white;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .category-btn:hover {
-            border-color: var(--primary);
-        }
-
-        .category-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
         /* BUTTON STYLES */
         .btn-secondary {
             background: var(--secondary);
@@ -719,8 +687,12 @@
             margin-top: 24px;
         }
 
+        /* Desktop button group */
         @media (min-width: 640px) {
-            .btn-group { flex-direction: row; flex-wrap: wrap; }
+            .btn-group {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
         }
 
         .btn-small {
@@ -735,20 +707,36 @@
             border-radius: 10px;
             border: 1px solid var(--gray-light);
             margin-top: 20px;
-            -webkit-overflow-scrolling: touch;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
         }
 
-        .table-container::-webkit-scrollbar { height: 6px; }
-        .table-container::-webkit-scrollbar-track { background: var(--light); border-radius: 3px; }
-        .table-container::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 3px; }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .table-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: var(--light);
+            border-radius: 3px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--gray-light);
+            border-radius: 3px;
+        }
 
         .table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 800px;
+            min-width: 800px; /* Minimum width for scrolling */
         }
 
-        @media (max-width: 640px) { .table { min-width: 700px; } }
+        /* Mobile table adjustments */
+        @media (max-width: 640px) {
+            .table {
+                min-width: 700px;
+            }
+        }
 
         .table th {
             background: var(--light);
@@ -768,10 +756,17 @@
             font-size: 14px;
         }
 
-        .table tr:hover { background: var(--light); }
+        .table tr:hover {
+            background: var(--light);
+        }
 
+        /* Mobile table cell sizing */
         @media (max-width: 640px) {
-            .table th, .table td { padding: 12px 10px; font-size: 13px; }
+            .table th,
+            .table td {
+                padding: 12px 10px;
+                font-size: 13px;
+            }
         }
 
         /* ===== BADGES ===== */
@@ -786,12 +781,25 @@
             white-space: nowrap;
         }
 
-        .badge-visitor { background: #dbeafe; color: var(--primary); }
-        .badge-family { background: #dcfce7; color: var(--secondary); }
-        .badge-emergency { background: #fee2e2; color: var(--danger); }
-        .badge-staff { background: #fef3c7; color: var(--warning); }
-        .badge-consultation { background: #e0e7ff; color: var(--accent); }
-        .badge-feedback { background: #f3e8ff; color: #9333ea; }
+        .badge-inpatient {
+            background: #dbeafe;
+            color: var(--primary);
+        }
+
+        .badge-outpatient {
+            background: #dcfce7;
+            color: var(--secondary);
+        }
+
+        .badge-emergency {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .badge-discharged {
+            background: #fef3c7;
+            color: var(--warning);
+        }
 
         /* ===== ACTION BUTTONS ===== */
         .action-buttons {
@@ -800,8 +808,12 @@
             flex-wrap: wrap;
         }
 
+        /* Stack action buttons on mobile */
         @media (max-width: 640px) {
-            .action-buttons { flex-direction: column; gap: 6px; }
+            .action-buttons {
+                flex-direction: column;
+                gap: 6px;
+            }
         }
 
         .btn-action {
@@ -819,13 +831,29 @@
             min-height: 36px;
         }
 
+        /* Mobile action buttons */
         @media (max-width: 640px) {
-            .btn-action { padding: 10px 12px; font-size: 12px; justify-content: center; }
+            .btn-action {
+                padding: 10px 12px;
+                font-size: 12px;
+                justify-content: center;
+            }
         }
 
-        .btn-view { background: var(--primary); color: white; }
-        .btn-edit { background: var(--warning); color: white; }
-        .btn-delete { background: var(--danger); color: white; }
+        .btn-view {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-edit {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+        }
 
         /* ===== SEARCH & FILTER ===== */
         .search-container {
@@ -869,7 +897,10 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .filter-buttons::-webkit-scrollbar { display: none; }
+        /* Hide scrollbar for filter buttons */
+        .filter-buttons::-webkit-scrollbar {
+            display: none;
+        }
 
         .filter-btn {
             padding: 10px 18px;
@@ -883,11 +914,19 @@
             align-items: center;
             gap: 8px;
             white-space: nowrap;
-            flex-shrink: 0;
+            flex-shrink: 0; /* Prevent shrinking */
         }
 
-        .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
 
         /* ===== MODAL ===== */
         .modal {
@@ -919,8 +958,12 @@
             animation: slideUp 0.3s ease-out;
         }
 
+        /* Mobile modal */
         @media (max-width: 640px) {
-            .modal-content { padding: 20px 16px; max-height: 90vh; }
+            .modal-content {
+                padding: 20px 16px;
+                max-height: 90vh;
+            }
         }
 
         .modal-close {
@@ -941,7 +984,10 @@
             border-radius: 50%;
         }
 
-        .modal-close:hover { background: var(--light); color: var(--danger); }
+        .modal-close:hover {
+            background: var(--light);
+            color: var(--danger);
+        }
 
         /* ===== FOOTER ===== */
         .footer {
@@ -955,8 +1001,15 @@
         }
 
         /* ===== ANIMATIONS ===== */
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
 
         /* ===== UTILITY CLASSES ===== */
         .empty-state {
@@ -980,30 +1033,67 @@
             font-size: 14px;
         }
 
+        /* Mobile empty state */
         @media (max-width: 640px) {
-            .empty-state { padding: 32px 16px; }
-            .empty-state i { font-size: 40px; }
+            .empty-state {
+                padding: 32px 16px;
+            }
+            
+            .empty-state i {
+                font-size: 40px;
+            }
         }
 
-        .visitor-count {
+        /* Patient count text */
+        .patient-count {
             text-align: center;
             margin-top: 20px;
             color: var(--gray);
             font-size: 14px;
         }
 
-        .mobile-only { display: block; }
-        .desktop-only { display: none; }
+        /* Hide/show classes for responsive behavior */
+        .mobile-only {
+            display: block;
+        }
+
+        .desktop-only {
+            display: none;
+        }
 
         @media (min-width: 768px) {
-            .mobile-only { display: none; }
-            .desktop-only { display: block; }
+            .mobile-only {
+                display: none;
+            }
+            
+            .desktop-only {
+                display: block;
+            }
+        }
+
+        /* Safe area for notched phones */
+        @supports (padding: max(0px)) {
+            .header,
+            .footer {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+            }
         }
 
         /* Print styles */
         @media print {
-            .header, .footer, .btn, .filter-buttons, .search-container { display: none !important; }
-            .card { box-shadow: none; border: 1px solid #000; }
+            .header,
+            .footer,
+            .btn,
+            .filter-buttons,
+            .search-container {
+                display: none !important;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #000;
+            }
         }
     </style>
 </head>
@@ -1013,32 +1103,10 @@
         <div class="auth-container">
             <div class="auth-header">
                 <div class="auth-logo">
-                    <i class="fas fa-hospital-user"></i>
+                    <i class="fas fa-hospital-alt"></i>
                 </div>
-                <h1>MediCare Multi-User</h1>
-                <p>Sistem Pengunjung dengan Hak Akses Berbeda</p>
-            </div>
-            
-            <div class="user-role-selector">
-                <label class="form-label">Pilih Peran User:</label>
-                <div class="role-buttons">
-                    <button type="button" class="role-btn" data-role="admin">
-                        <i class="fas fa-user-shield"></i>
-                        Admin
-                    </button>
-                    <button type="button" class="role-btn" data-role="pendaftaran">
-                        <i class="fas fa-user-edit"></i>
-                        Pendaftaran
-                    </button>
-                    <button type="button" class="role-btn" data-role="heald">
-                        <i class="fas fa-user-md"></i>
-                        Heald
-                    </button>
-                    <button type="button" class="role-btn" data-role="feedback">
-                        <i class="fas fa-comment-medical"></i>
-                        Feedback
-                    </button>
-                </div>
+                <h1>Lazuardi GCS RS</h1>
+                <p>Sistem Manajemen Pasien Responsif</p>
             </div>
             
             <form class="auth-form" id="loginForm">
@@ -1064,15 +1132,7 @@
             </form>
             
             <div class="auth-footer">
-                <div class="user-list">
-                    <h4><i class="fas fa-users"></i> Daftar User:</h4>
-                    <ul>
-                        <li><strong>Admin:</strong> admin / password123</li>
-                        <li><strong>Pendaftaran:</strong> pendaftaran / lazpen</li>
-                        <li><strong>Heald:</strong> heald / lazhel</li>
-                        <li><strong>Feedback:</strong> feedback / lazback</li>
-                    </ul>
-                </div>
+                <p><i class="fas fa-info-circle"></i> Default: <strong>admin</strong> / <strong>password123</strong></p>
             </div>
         </div>
     </div>
@@ -1084,18 +1144,16 @@
             <div class="container">
                 <div class="header-content">
                     <div class="logo">
-                        <i class="fas fa-hospital-user"></i>
-                        <h1>Visitor<span>Med</span></h1>
+                        <i class="fas fa-hospital-alt"></i>
+                        <h1>Lazuardi<span> GCS RS</span></h1>
                     </div>
                     
                     <div class="user-menu">
                         <div class="user-info">
-                            <div class="user-avatar" id="userAvatar">A</div>
+                            <div class="user-avatar">A</div>
                             <div class="user-text">
-                                <div style="font-weight: 600;" id="userDisplayName">Admin</div>
-                                <div style="display: flex; align-items: center; gap: 6px;">
-                                    <span class="user-role-badge" id="userRoleBadge">Admin</span>
-                                </div>
+                                <div style="font-weight: 600;">Admin</div>
+                                <div style="font-size: 12px; color: var(--gray);">Staf Medis</div>
                             </div>
                         </div>
                         
@@ -1111,383 +1169,80 @@
         <!-- MAIN CONTENT -->
         <div class="container">
             <div class="main-content">
-                <!-- PERMISSION NOTICE -->
-                <div class="permission-notice" id="permissionNotice">
-                    <i class="fas fa-info-circle"></i>
-                    <div>
-                        <strong>Hak Akses Terdeteksi:</strong>
-                        <span id="permissionText">Anda memiliki akses penuh sebagai Administrator</span>
-                    </div>
-                </div>
-
-                <!-- ADMIN SECTION -->
-                <div class="role-section" id="adminSection">
-                    <!-- STATS -->
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary), #60a5fa);">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="totalVisitors">0</div>
-                                <div class="stat-label">Total Pengunjung</div>
-                            </div>
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary), #60a5fa);">
+                            <i class="fas fa-users"></i>
                         </div>
-                        
-                        <div class="stat-card">
-                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary), #34d399);">
-                                <i class="fas fa-user-friends"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="familyCount">0</div>
-                                <div class="stat-label">Keluarga Pasien</div>
-                            </div>
-                        </div>
-                        
-                        <div class="stat-card">
-                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--warning), #fbbf24);">
-                                <i class="fas fa-comment-medical"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="feedbackCount">0</div>
-                                <div class="stat-label">Feedback Masuk</div>
-                            </div>
-                        </div>
-                        
-                        <div class="stat-card">
-                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--danger), #f87171);">
-                                <i class="fas fa-user-clock"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-value" id="activeCount">0</div>
-                                <div class="stat-label">Sedang Berkunjung</div>
-                            </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalPatients">0</div>
+                            <div class="stat-label">Total Pasien</div>
                         </div>
                     </div>
-
-                    <!-- DASHBOARD -->
-                    <div class="dashboard">
-                        <!-- FORM CARD -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h2 class="card-title">
-                                    <i class="fas fa-user-plus"></i>
-                                    <span class="mobile-only">Form</span>
-                                    <span class="desktop-only">Pendaftaran Pengunjung</span>
-                                </h2>
-                                <button class="btn-secondary btn-small" onclick="generateVisitorId()">
-                                    <i class="fas fa-sync"></i>
-                                    <span class="desktop-only">ID Baru</span>
-                                </button>
-                            </div>
-                            
-                            <form id="visitorForm">
-                                <!-- INFO PENGUNJUNG -->
-                                <div class="form-section">
-                                    <h3 class="section-title">
-                                        <i class="fas fa-user-circle"></i>
-                                        Informasi Pengunjung
-                                    </h3>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-id-card"></i>
-                                                ID Pengunjung
-                                            </label>
-                                            <input type="text" id="visitorId" class="form-input-enhanced" readonly>
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-user"></i>
-                                                Nama Lengkap
-                                            </label>
-                                            <input type="text" id="fullName" class="form-input-enhanced" placeholder="Nama lengkap" required>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-id-card-alt"></i>
-                                                No. KTP
-                                            </label>
-                                            <input type="text" id="ktpNumber" class="form-input-enhanced" placeholder="Nomor KTP" required>
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-venus-mars"></i>
-                                                Jenis Kelamin
-                                            </label>
-                                            <select id="gender" class="form-select-enhanced" required>
-                                                <option value="">Pilih</option>
-                                                <option value="Laki-laki">Laki-laki</option>
-                                                <option value="Perempuan">Perempuan</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-phone"></i>
-                                                Telepon
-                                            </label>
-                                            <input type="tel" id="phone" class="form-input-enhanced" placeholder="08xxxxxxxxxx" required>
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-envelope"></i>
-                                                Email
-                                            </label>
-                                            <input type="email" id="email" class="form-input-enhanced" placeholder="email@contoh.com">
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- TUJUAN KUNJUNGAN -->
-                                <div class="form-section">
-                                    <h3 class="section-title">
-                                        <i class="fas fa-bullseye"></i>
-                                        Tujuan Kunjungan
-                                    </h3>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-user-tag"></i>
-                                                Jenis Pengunjung
-                                            </label>
-                                            <select id="visitorType" class="form-select-enhanced" required>
-                                                <option value="">Pilih Jenis</option>
-                                                <option value="Keluarga Pasien">Keluarga Pasien</option>
-                                                <option value="Tamu Konsultasi">Tamu Konsultasi</option>
-                                                <option value="Staf Medis">Staf Medis</option>
-                                                <option value="Supplier">Supplier</option>
-                                                <option value="Lainnya">Lainnya</option>
-                                            </select>
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-hospital"></i>
-                                                Tujuan
-                                            </label>
-                                            <select id="purpose" class="form-select-enhanced" required>
-                                                <option value="">Pilih Tujuan</option>
-                                                <option value="Menjenguk Pasien">Menjenguk Pasien</option>
-                                                <option value="Konsultasi Dokter">Konsultasi Dokter</option>
-                                                <option value="Antar/Jemput Pasien">Antar/Jemput Pasien</option>
-                                                <option value="Meeting/Kordinasi">Meeting/Kordinasi</option>
-                                                <option value="Pengiriman Barang">Pengiriman Barang</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-user-injured"></i>
-                                                Nama Pasien (jika menjenguk)
-                                            </label>
-                                            <input type="text" id="patientName" class="form-input-enhanced" placeholder="Nama pasien yang dijenguk">
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-procedures"></i>
-                                                No. Kamar Pasien
-                                            </label>
-                                            <input type="text" id="patientRoom" class="form-input-enhanced" placeholder="Nomor kamar pasien">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-user-md"></i>
-                                                Nama Dokter/Staf
-                                            </label>
-                                            <input type="text" id="contactPerson" class="form-input-enhanced" placeholder="Nama dokter/staf yang ditemui">
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-building"></i>
-                                                Departemen/Unit
-                                            </label>
-                                            <select id="department" class="form-select-enhanced">
-                                                <option value="">Pilih Departemen</option>
-                                                <option value="IGD">IGD</option>
-                                                <option value="Rawat Inap">Rawat Inap</option>
-                                                <option value="Poli Umum">Poli Umum</option>
-                                                <option value="Poli Spesialis">Poli Spesialis</option>
-                                                <option value="Administrasi">Administrasi</option>
-                                                <option value="Gudang">Gudang</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- WAKTU KUNJUNGAN -->
-                                <div class="form-section">
-                                    <h3 class="section-title">
-                                        <i class="fas fa-clock"></i>
-                                        Waktu Kunjungan
-                                    </h3>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-sign-in-alt"></i>
-                                                Waktu Masuk
-                                            </label>
-                                            <input type="datetime-local" id="checkInTime" class="form-input-enhanced" required>
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-sign-out-alt"></i>
-                                                Waktu Keluar (jika sudah)
-                                            </label>
-                                            <input type="datetime-local" id="checkOutTime" class="form-input-enhanced">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced">
-                                                <i class="fas fa-car"></i>
-                                                No. Kendaraan
-                                            </label>
-                                            <input type="text" id="vehicleNumber" class="form-input-enhanced" placeholder="Nomor kendaraan">
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-clipboard-check"></i>
-                                                Status
-                                            </label>
-                                            <select id="status" class="form-select-enhanced" required>
-                                                <option value="Sedang Berkunjung">Sedang Berkunjung</option>
-                                                <option value="Selesai">Selesai</option>
-                                                <option value="Dibatalkan">Dibatalkan</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- ACTIONS -->
-                                <div class="btn-group">
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="fas fa-save"></i> Simpan
-                                    </button>
-                                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
-                                        <i class="fas fa-redo"></i> Reset
-                                    </button>
-                                    <button type="button" class="btn btn-warning" onclick="loadSampleData()">
-                                        <i class="fas fa-vial"></i> Contoh
-                                    </button>
-                                </div>
-                            </form>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary), #34d399);">
+                            <i class="fas fa-bed"></i>
                         </div>
-
-                        <!-- LIST CARD -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h2 class="card-title">
-                                    <i class="fas fa-list"></i>
-                                    Daftar Pengunjung
-                                </h2>
-                                <div style="display: flex; gap: 10px;">
-                                    <button class="btn-secondary btn-small" onclick="refreshList()">
-                                        <i class="fas fa-sync"></i>
-                                    </button>
-                                    <button class="btn btn-primary btn-small" onclick="exportData()">
-                                        <i class="fas fa-download"></i>
-                                        <span class="desktop-only">Export</span>
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <!-- SEARCH -->
-                            <div class="search-container">
-                                <i class="fas fa-search search-icon"></i>
-                                <input type="text" id="searchInput" class="search-input" placeholder="Cari pengunjung...">
-                            </div>
-                            
-                            <!-- FILTERS -->
-                            <div class="filter-buttons">
-                                <button class="filter-btn active" data-filter="all">
-                                    <i class="fas fa-users"></i> Semua
-                                </button>
-                                <button class="filter-btn" data-filter="visiting">
-                                    <i class="fas fa-user-clock"></i> Sedang Berkunjung
-                                </button>
-                                <button class="filter-btn" data-filter="family">
-                                    <i class="fas fa-user-friends"></i> Keluarga
-                                </button>
-                                <button class="filter-btn" data-filter="consultation">
-                                    <i class="fas fa-user-md"></i> Konsultasi
-                                </button>
-                            </div>
-                            
-                            <!-- TABLE -->
-                            <div class="table-container">
-                                <table class="table" id="visitorTable">
-                                    <thead>
-                                        <tr>
-                                            <th>ID</th>
-                                            <th>Nama</th>
-                                            <th>Tujuan</th>
-                                            <th>Waktu Masuk</th>
-                                            <th>Status</th>
-                                            <th>Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="visitorTableBody">
-                                        <!-- Data akan dimuat di sini -->
-                                    </tbody>
-                                </table>
-                            </div>
-                            
-                            <div class="visitor-count" id="visitorCount">
-                                0 pengunjung ditemukan
-                            </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="inpatientCount">0</div>
+                            <div class="stat-label">Rawat Inap</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--warning), #fbbf24);">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="outpatientCount">0</div>
+                            <div class="stat-label">Rawat Jalan</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--danger), #f87171);">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="emergencyCount">0</div>
+                            <div class="stat-label">Kasus Darurat</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- PENDAFTARAN SECTION -->
-                <div class="role-section" id="pendaftaranSection">
+                <!-- DASHBOARD -->
+                <div class="dashboard">
+                    <!-- FORM CARD -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">
                                 <i class="fas fa-user-plus"></i>
-                                Pendaftaran Pengunjung Baru
+                                <span class="mobile-only">Form Pasien</span>
+                                <span class="desktop-only">Pendaftaran Pasien</span>
                             </h2>
-                            <button class="btn-secondary btn-small" onclick="generateVisitorId()">
-                                <i class="fas fa-sync"></i> ID Baru
+                            <button class="btn-secondary btn-small" onclick="generatePatientId()">
+                                <i class="fas fa-sync"></i>
+                                <span class="desktop-only">ID Baru</span>
                             </button>
                         </div>
                         
-                        <form id="pendaftaranForm">
+                        <form id="patientForm">
+                            <!-- INFO PRIBADI -->
                             <div class="form-section">
                                 <h3 class="section-title">
-                                    <i class="fas fa-info-circle"></i>
-                                    Data Diri Pengunjung
+                                    <i class="fas fa-user-circle"></i>
+                                    Informasi Pribadi
                                 </h3>
                                 
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label class="form-label-enhanced required">
                                             <i class="fas fa-id-card"></i>
-                                            ID Pengunjung
+                                            ID Pasien
                                         </label>
-                                        <input type="text" id="pendaftaranId" class="form-input-enhanced" readonly>
+                                        <input type="text" id="patientId" class="form-input-enhanced" readonly>
                                     </div>
                                     
                                     <div class="form-group">
@@ -1495,9 +1250,39 @@
                                             <i class="fas fa-user"></i>
                                             Nama Lengkap
                                         </label>
-                                        <input type="text" id="pendaftaranName" class="form-input-enhanced" placeholder="Nama lengkap" required>
+                                        <input type="text" id="fullName" class="form-input-enhanced" placeholder="Nama lengkap" required>
                                     </div>
                                 </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced required">
+                                            <i class="fas fa-birthday-cake"></i>
+                                            Tanggal Lahir
+                                        </label>
+                                        <input type="date" id="birthDate" class="form-input-enhanced" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced required">
+                                            <i class="fas fa-venus-mars"></i>
+                                            Jenis Kelamin
+                                        </label>
+                                        <select id="gender" class="form-select-enhanced" required>
+                                            <option value="">Pilih</option>
+                                            <option value="Laki-laki">Laki-laki</option>
+                                            <option value="Perempuan">Perempuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- KONTAK -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-address-book"></i>
+                                    Kontak
+                                </h3>
                                 
                                 <div class="form-row">
                                     <div class="form-group">
@@ -1505,297 +1290,187 @@
                                             <i class="fas fa-phone"></i>
                                             Telepon
                                         </label>
-                                        <input type="tel" id="pendaftaranPhone" class="form-input-enhanced" placeholder="08xxxxxxxxxx" required>
+                                        <input type="tel" id="phone" class="form-input-enhanced" placeholder="08xxxxxxxxxx" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced">
+                                            <i class="fas fa-envelope"></i>
+                                            Email
+                                        </label>
+                                        <input type="email" id="email" class="form-input-enhanced" placeholder="email@contoh.com">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            Alamat
+                                        </label>
+                                        <textarea id="address" class="form-textarea-enhanced" placeholder="Alamat lengkap"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- MEDIS -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-heartbeat"></i>
+                                    Medis
+                                </h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced required">
+                                            <i class="fas fa-stethoscope"></i>
+                                            Diagnosis
+                                        </label>
+                                        <input type="text" id="diagnosis" class="form-input-enhanced" placeholder="Diagnosis utama" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced">
+                                            <i class="fas fa-pills"></i>
+                                            Riwayat Obat
+                                        </label>
+                                        <textarea id="medications" class="form-textarea-enhanced" placeholder="Obat yang dikonsumsi"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- RAWAT -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-hospital"></i>
+                                    Rawat
+                                </h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label-enhanced required">
+                                            <i class="fas fa-heart"></i>
+                                            Status
+                                        </label>
+                                        <select id="status" class="form-select-enhanced" required>
+                                            <option value="Rawat Jalan">Rawat Jalan</option>
+                                            <option value="Rawat Inap">Rawat Inap</option>
+                                            <option value="Darurat">Darurat</option>
+                                            <option value="Pulang">Pulang</option>
+                                        </select>
                                     </div>
                                     
                                     <div class="form-group">
                                         <label class="form-label-enhanced required">
-                                            <i class="fas fa-user-tag"></i>
-                                            Tujuan
+                                            <i class="fas fa-user-md"></i>
+                                            Dokter
                                         </label>
-                                        <select id="pendaftaranPurpose" class="form-select-enhanced" required>
-                                            <option value="">Pilih Tujuan</option>
-                                            <option value="Menjenguk Pasien">Menjenguk Pasien</option>
-                                            <option value="Konsultasi Dokter">Konsultasi Dokter</option>
-                                            <option value="Antar/Jemput Pasien">Antar/Jemput Pasien</option>
+                                        <select id="doctor" class="form-select-enhanced" required>
+                                            <option value="">Pilih Dokter</option>
+                                            <option value="Dr. Ahmad Wijaya, Sp.PD">Dr. Ahmad Wijaya, Sp.PD</option>
+                                            <option value="Dr. Siti Rahayu, Sp.OG">Dr. Siti Rahayu, Sp.OG</option>
+                                            <option value="Dr. Budi Santoso, Sp.B">Dr. Budi Santoso, Sp.B</option>
                                         </select>
                                     </div>
                                 </div>
                                 
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="form-label-enhanced required">
-                                            <i class="fas fa-user-injured"></i>
-                                            Nama Pasien
+                                        <label class="form-label-enhanced">
+                                            <i class="fas fa-calendar-plus"></i>
+                                            Tanggal Masuk
                                         </label>
-                                        <input type="text" id="pendaftaranPatient" class="form-input-enhanced" placeholder="Nama pasien yang dituju" required>
+                                        <input type="date" id="admissionDate" class="form-input-enhanced">
                                     </div>
                                     
                                     <div class="form-group">
-                                        <label class="form-label-enhanced required">
+                                        <label class="form-label-enhanced">
                                             <i class="fas fa-procedures"></i>
-                                            No. Kamar
+                                            Kamar
                                         </label>
-                                        <input type="text" id="pendaftaranRoom" class="form-input-enhanced" placeholder="Nomor kamar" required>
+                                        <input type="text" id="roomNumber" class="form-input-enhanced" placeholder="Nomor kamar">
                                     </div>
                                 </div>
                             </div>
                             
+                            <!-- ACTIONS -->
                             <div class="btn-group">
                                 <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-save"></i> Simpan Pendaftaran
+                                    <i class="fas fa-save"></i> Simpan
                                 </button>
-                                <button type="button" class="btn btn-secondary" onclick="resetPendaftaranForm()">
-                                    <i class="fas fa-redo"></i> Form Baru
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                                <button type="button" class="btn btn-warning" onclick="loadSampleData()">
+                                    <i class="fas fa-vial"></i> Contoh
                                 </button>
                             </div>
                         </form>
                     </div>
-                    
-                    <!-- DAFTAR PENDAFTARAN HARI INI -->
-                    <div class="card" style="margin-top: 24px;">
-                        <div class="card-header">
-                            <h2 class="card-title">
-                                <i class="fas fa-calendar-day"></i>
-                                Pendaftaran Hari Ini
-                            </h2>
-                            <span class="badge badge-visitor" id="todayCount">0</span>
-                        </div>
-                        
-                        <div class="table-container">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Nama</th>
-                                        <th>Tujuan</th>
-                                        <th>Waktu</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="todayRegistrations">
-                                    <!-- Data akan dimuat di sini -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- HEALD SECTION -->
-                <div class="role-section" id="healdSection">
+                    <!-- LIST CARD -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">
-                                <i class="fas fa-user-md"></i>
-                                Manajemen Pengunjung Aktif
+                                <i class="fas fa-list"></i>
+                                Daftar Pasien
                             </h2>
                             <div style="display: flex; gap: 10px;">
-                                <button class="btn-secondary btn-small" onclick="refreshHealdList()">
+                                <button class="btn-secondary btn-small" onclick="refreshList()">
                                     <i class="fas fa-sync"></i>
                                 </button>
-                            </div>
-                        </div>
-                        
-                        <!-- STATS -->
-                        <div class="stats-grid" style="margin-bottom: 24px;">
-                            <div class="stat-card">
-                                <div class="stat-icon" style="background: linear-gradient(135deg, var(--warning), #fbbf24);">
-                                    <i class="fas fa-user-clock"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <div class="stat-value" id="activeVisitorsCount">0</div>
-                                    <div class="stat-label">Sedang Berkunjung</div>
-                                </div>
-                            </div>
-                            
-                            <div class="stat-card">
-                                <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary), #34d399);">
-                                    <i class="fas fa-user-friends"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <div class="stat-value" id="familyVisitorsCount">0</div>
-                                    <div class="stat-label">Keluarga Pasien</div>
-                                </div>
+                                <button class="btn btn-primary btn-small" onclick="exportData()">
+                                    <i class="fas fa-download"></i>
+                                    <span class="desktop-only">Export</span>
+                                </button>
                             </div>
                         </div>
                         
                         <!-- SEARCH -->
                         <div class="search-container">
                             <i class="fas fa-search search-icon"></i>
-                            <input type="text" id="healdSearch" class="search-input" placeholder="Cari pengunjung aktif...">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Cari pasien...">
+                        </div>
+                        
+                        <!-- FILTERS -->
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">
+                                <i class="fas fa-users"></i> Semua
+                            </button>
+                            <button class="filter-btn" data-filter="inpatient">
+                                <i class="fas fa-bed"></i> Inap
+                            </button>
+                            <button class="filter-btn" data-filter="outpatient">
+                                <i class="fas fa-stethoscope"></i> Jalan
+                            </button>
+                            <button class="filter-btn" data-filter="emergency">
+                                <i class="fas fa-ambulance"></i> Darurat
+                            </button>
                         </div>
                         
                         <!-- TABLE -->
                         <div class="table-container">
-                            <table class="table">
+                            <table class="table" id="patientTable">
                                 <thead>
                                     <tr>
                                         <th>ID</th>
                                         <th>Nama</th>
-                                        <th>Pasien</th>
-                                        <th>Kamar</th>
-                                        <th>Waktu Masuk</th>
+                                        <th>Usia</th>
+                                        <th>Diagnosis</th>
+                                        <th>Status</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
-                                <tbody id="healdTableBody">
+                                <tbody id="patientTableBody">
                                     <!-- Data akan dimuat di sini -->
                                 </tbody>
                             </table>
                         </div>
                         
-                        <div style="text-align: center; margin-top: 20px; color: var(--gray); font-size: 14px;">
-                            Gunakan tombol "Selesai" untuk menandai pengunjung telah keluar
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FEEDBACK SECTION -->
-                <div class="role-section" id="feedbackSection">
-                    <div class="dashboard">
-                        <!-- FORM FEEDBACK -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h2 class="card-title">
-                                    <i class="fas fa-comment-medical"></i>
-                                    Form Feedback Pengunjung
-                                </h2>
-                            </div>
-                            
-                            <form id="feedbackForm">
-                                <div class="form-section">
-                                    <h3 class="section-title">
-                                        <i class="fas fa-star"></i>
-                                        Penilaian Layanan
-                                    </h3>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-user"></i>
-                                                Nama Pengunjung
-                                            </label>
-                                            <input type="text" id="feedbackName" class="form-input-enhanced" placeholder="Nama anda" required>
-                                        </div>
-                                        
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-phone"></i>
-                                                Telepon
-                                            </label>
-                                            <input type="tel" id="feedbackPhone" class="form-input-enhanced" placeholder="08xxxxxxxxxx" required>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-star"></i>
-                                                Rating Layanan
-                                            </label>
-                                            <div class="rating-stars">
-                                                <span class="star" data-rating="1">☆</span>
-                                                <span class="star" data-rating="2">☆</span>
-                                                <span class="star" data-rating="3">☆</span>
-                                                <span class="star" data-rating="4">☆</span>
-                                                <span class="star" data-rating="5">☆</span>
-                                            </div>
-                                            <input type="hidden" id="feedbackRating" value="0" required>
-                                            <div style="margin-top: 8px; font-size: 14px; color: var(--gray);">
-                                                <span id="ratingText">Belum ada rating</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-tags"></i>
-                                                Kategori Feedback
-                                            </label>
-                                            <div class="feedback-categories">
-                                                <button type="button" class="category-btn" data-category="Pelayanan">Pelayanan</button>
-                                                <button type="button" class="category-btn" data-category="Kebersihan">Kebersihan</button>
-                                                <button type="button" class="category-btn" data-category="Fasilitas">Fasilitas</button>
-                                                <button type="button" class="category-btn" data-category="Lainnya">Lainnya</button>
-                                            </div>
-                                            <input type="hidden" id="feedbackCategory" value="" required>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label class="form-label-enhanced required">
-                                                <i class="fas fa-comment"></i>
-                                                Ulasan
-                                            </label>
-                                            <textarea id="feedbackMessage" class="form-textarea-enhanced" placeholder="Tulis ulasan anda tentang layanan rumah sakit..." required></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="btn-group">
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="fas fa-paper-plane"></i> Kirim Feedback
-                                    </button>
-                                    <button type="button" class="btn btn-secondary" onclick="resetFeedbackForm()">
-                                        <i class="fas fa-redo"></i> Form Baru
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- DAFTAR FEEDBACK -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h2 class="card-title">
-                                    <i class="fas fa-list"></i>
-                                    Daftar Feedback
-                                </h2>
-                                <div style="display: flex; gap: 10px;">
-                                    <button class="btn-secondary btn-small" onclick="refreshFeedbackList()">
-                                        <i class="fas fa-sync"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <!-- FILTER FEEDBACK -->
-                            <div class="filter-buttons">
-                                <button class="filter-btn active" data-feedback-filter="all">
-                                    <i class="fas fa-list"></i> Semua
-                                </button>
-                                <button class="filter-btn" data-feedback-filter="5">
-                                    <i class="fas fa-star"></i> Bintang 5
-                                </button>
-                                <button class="filter-btn" data-feedback-filter="4">
-                                    <i class="fas fa-star"></i> Bintang 4
-                                </button>
-                                <button class="filter-btn" data-feedback-filter="1-3">
-                                    <i class="fas fa-star"></i> Bintang 1-3
-                                </button>
-                            </div>
-                            
-                            <!-- TABLE FEEDBACK -->
-                            <div class="table-container">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th>Nama</th>
-                                            <th>Rating</th>
-                                            <th>Kategori</th>
-                                            <th>Ulasan</th>
-                                            <th>Tanggal</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="feedbackTableBody">
-                                        <!-- Data akan dimuat di sini -->
-                                    </tbody>
-                                </table>
-                            </div>
-                            
-                            <div style="text-align: center; margin-top: 20px; color: var(--gray); font-size: 14px;" id="feedbackCount">
-                                0 feedback ditemukan
-                            </div>
+                        <div class="patient-count" id="patientCount">
+                            0 pasien ditemukan
                         </div>
                     </div>
                 </div>
@@ -1805,23 +1480,23 @@
         <!-- FOOTER -->
         <footer class="footer">
             <div class="container">
-                <p>&copy; 2024 MediCare Multi-User - Hak Akses Terkelola</p>
+                <p>&copy; Lazuardi GCS RS - Projeck LJ 4</p>
                 <p style="margin-top: 8px; font-size: 13px;">
-                    <i class="fas fa-user-tag"></i> Login sebagai: <span id="footerRole">Administrator</span>
+                    <i class="fas fa-mobile-alt"></i> Responsif di semua perangkat
                 </p>
             </div>
         </footer>
     </div>
 
     <!-- MODAL DETAIL -->
-    <div id="visitorModal" class="modal">
+    <div id="patientModal" class="modal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('visitorModal')">&times;</button>
+            <button class="modal-close" onclick="closeModal('patientModal')">&times;</button>
             <h2 style="margin-bottom: 20px; color: var(--dark); font-size: 20px;">
                 <i class="fas fa-user-injured"></i>
-                Detail Pengunjung
+                Detail Pasien
             </h2>
-            <div id="visitorDetailContent">
+            <div id="patientDetailContent">
                 <!-- Detail akan dimuat di sini -->
             </div>
         </div>
@@ -1829,40 +1504,32 @@
 
     <script>
         // ==================== AUTH SYSTEM ====================
-        const USER_CREDENTIALS = {
-            'admin': { password: 'password123', name: 'Administrator', role: 'admin' },
-            'pendaftaran': { password: 'lazpen', name: 'Petugas Pendaftaran', role: 'pendaftaran' },
-            'heald': { password: 'lazhel', name: 'Petugas Heald', role: 'heald' },
-            'feedback': { password: 'lazback', name: 'Petugas Feedback', role: 'feedback' }
+        const AUTH_CREDENTIALS = {
+            username: 'Admin',
+            password: 'LazAdmin'
         };
 
         let isAuthenticated = false;
-        let currentUser = null;
-        let visitors = JSON.parse(localStorage.getItem('medicare_visitors')) || [];
-        let feedbacks = JSON.parse(localStorage.getItem('medicare_feedbacks')) || [];
-        let currentVisitorId = visitors.length + 1;
+        let patients = JSON.parse(localStorage.getItem('medicare_patients')) || [];
+        let currentPatientId = patients.length + 1;
         let currentFilter = 'all';
-        let selectedVisitorId = null;
-        let selectedRole = 'admin';
+        let selectedPatientId = null;
 
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             checkAuth();
             setupEventListeners();
             setupResponsiveBehaviors();
-            
-            // Set default check-in time to now
-            const now = new Date();
-            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-            document.getElementById('checkInTime').value = localDateTime;
         });
 
         // Setup responsive behaviors
         function setupResponsiveBehaviors() {
+            // Handle orientation changes
             window.addEventListener('orientationchange', function() {
                 setTimeout(adjustLayoutForScreen, 100);
             });
             
+            // Handle window resize
             window.addEventListener('resize', function() {
                 clearTimeout(this.resizeTimer);
                 this.resizeTimer = setTimeout(adjustLayoutForScreen, 250);
@@ -1870,7 +1537,15 @@
         }
 
         function adjustLayoutForScreen() {
-            // Adjust UI for different screen sizes
+            const width = window.innerWidth;
+            
+            // Adjust table if needed
+            if (width < 768) {
+                // Mobile optimizations
+                document.querySelectorAll('.table th:nth-child(3), .table td:nth-child(3)').forEach(cell => {
+                    cell.style.display = 'table-cell';
+                });
+            }
         }
 
         // Check authentication
@@ -1898,8 +1573,6 @@
             document.getElementById('authPage').style.display = 'flex';
             document.getElementById('appContainer').style.display = 'none';
             isAuthenticated = false;
-            selectedRole = 'admin';
-            updateRoleSelector();
         }
 
         // Show main app
@@ -1907,33 +1580,13 @@
             document.getElementById('authPage').style.display = 'none';
             document.getElementById('appContainer').style.display = 'block';
             isAuthenticated = true;
-            
-            if (currentUser.role === 'admin') {
-                generateVisitorId();
-                loadVisitors();
-            } else if (currentUser.role === 'pendaftaran') {
-                generatePendaftaranId();
-                loadTodayRegistrations();
-            } else if (currentUser.role === 'heald') {
-                loadHealdVisitors();
-            } else if (currentUser.role === 'feedback') {
-                loadFeedbacks();
-            }
-            
-            showRoleSection();
+            generatePatientId();
+            loadPatients();
             adjustLayoutForScreen();
         }
 
         // Setup event listeners
         function setupEventListeners() {
-            // Role selector buttons
-            document.querySelectorAll('.role-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    selectedRole = this.dataset.role;
-                    updateRoleSelector();
-                });
-            });
-
             // Login form
             document.getElementById('loginForm').addEventListener('submit', handleLogin);
             
@@ -1949,79 +1602,37 @@
                 });
             }
 
-            // Visitor form (admin)
-            const visitorForm = document.getElementById('visitorForm');
-            if (visitorForm) {
-                visitorForm.addEventListener('submit', saveVisitor);
-            }
+            // Patient form
+            document.getElementById('patientForm').addEventListener('submit', savePatient);
 
-            // Pendaftaran form
-            const pendaftaranForm = document.getElementById('pendaftaranForm');
-            if (pendaftaranForm) {
-                pendaftaranForm.addEventListener('submit', savePendaftaran);
-            }
-
-            // Feedback form
-            const feedbackForm = document.getElementById('feedbackForm');
-            if (feedbackForm) {
-                feedbackForm.addEventListener('submit', saveFeedback);
-            }
-
-            // Rating stars
-            document.querySelectorAll('.star').forEach(star => {
-                star.addEventListener('click', function() {
-                    const rating = this.dataset.rating;
-                    setRating(rating);
-                });
-            });
-
-            // Feedback categories
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    document.getElementById('feedbackCategory').value = this.dataset.category;
-                });
-            });
-
-            // Search (admin)
+            // Search
             const searchInput = document.getElementById('searchInput');
             if (searchInput) {
                 searchInput.addEventListener('input', function() {
-                    filterVisitors();
+                    filterPatients();
                 });
             }
 
-            // Search (heald)
-            const healdSearch = document.getElementById('healdSearch');
-            if (healdSearch) {
-                healdSearch.addEventListener('input', function() {
-                    filterHealdVisitors();
-                });
-            }
-
-            // Filter buttons (admin)
-            document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
-                    document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     currentFilter = this.dataset.filter;
-                    filterVisitors();
+                    filterPatients();
                 });
             });
 
-            // Filter buttons (feedback)
-            document.querySelectorAll('.filter-btn[data-feedback-filter]').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelectorAll('.filter-btn[data-feedback-filter]').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    filterFeedbacks(this.dataset.feedbackFilter);
-                });
-            });
+            // Set admission date to today
+            const admissionDate = document.getElementById('admissionDate');
+            if (admissionDate) {
+                admissionDate.valueAsDate = new Date();
+            }
 
             // Handle form input focus for mobile
             document.querySelectorAll('input, select, textarea').forEach(input => {
                 input.addEventListener('focus', function() {
+                    // Scroll element into view on mobile
                     if (window.innerWidth < 768) {
                         setTimeout(() => {
                             this.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2031,21 +1642,11 @@
             });
         }
 
-        // Update role selector
-        function updateRoleSelector() {
-            document.querySelectorAll('.role-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.dataset.role === selectedRole) {
-                    btn.classList.add('active');
-                }
-            });
-        }
-
         // Handle login
         function handleLogin(e) {
             e.preventDefault();
             
-            const username = document.getElementById('username').value.trim().toLowerCase();
+            const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value;
             
             if (!username || !password) {
@@ -2053,26 +1654,19 @@
                 return;
             }
 
-            if (USER_CREDENTIALS[username] && USER_CREDENTIALS[username].password === password) {
-                // Check if selected role matches user's role
-                const userRole = USER_CREDENTIALS[username].role;
-                if (selectedRole !== userRole && userRole !== 'admin') {
-                    showNotification(`User ${username} hanya bisa login sebagai ${userRole}`, 'error');
-                    return;
-                }
-
+            if (username === AUTH_CREDENTIALS.username && password === AUTH_CREDENTIALS.password) {
                 const authData = {
                     username: username,
-                    name: USER_CREDENTIALS[username].name,
-                    role: USER_CREDENTIALS[username].role,
+                    name: 'Administrator',
                     loginTime: new Date().toISOString(),
-                    expiry: Date.now() + (8 * 60 * 60 * 1000)
+                    expiry: Date.now() + (8 * 60 * 60 * 1000) // 8 jam
                 };
                 
                 localStorage.setItem('medicare_auth', JSON.stringify(authData));
                 loginSuccess(authData);
             } else {
                 showNotification('Username atau password salah', 'error');
+                // Shake animation
                 const loginForm = document.getElementById('loginForm');
                 loginForm.style.animation = 'shake 0.5s';
                 setTimeout(() => {
@@ -2084,243 +1678,185 @@
         // Login success
         function loginSuccess(authData) {
             isAuthenticated = true;
-            currentUser = authData;
             showMainApp();
             showNotification(`Selamat datang, ${authData.name}!`, 'success');
-            
-            // Update UI based on role
-            document.getElementById('userDisplayName').textContent = authData.name;
-            document.getElementById('userAvatar').textContent = authData.name.charAt(0);
-            document.getElementById('userRoleBadge').textContent = getRoleDisplayName(authData.role);
-            document.getElementById('footerRole').textContent = getRoleDisplayName(authData.role);
-            document.getElementById('permissionText').textContent = getPermissionMessage(authData.role);
-            
-            // Update permission notice color based on role
-            const notice = document.getElementById('permissionNotice');
-            notice.style.background = getRoleColor(authData.role);
-        }
-
-        // Get role display name
-        function getRoleDisplayName(role) {
-            const names = {
-                'admin': 'Admin',
-                'pendaftaran': 'Pendaftaran',
-                'heald': 'Heald',
-                'feedback': 'Feedback'
-            };
-            return names[role] || role;
-        }
-
-        // Get permission message
-        function getPermissionMessage(role) {
-            const messages = {
-                'admin': 'Anda memiliki akses penuh sebagai Administrator',
-                'pendaftaran': 'Anda hanya dapat mendaftarkan pengunjung baru',
-                'heald': 'Anda hanya dapat mengelola pengunjung yang sedang berkunjung',
-                'feedback': 'Anda hanya dapat mengelola feedback dari pengunjung'
-            };
-            return messages[role] || 'Akses terbatas';
-        }
-
-        // Get role color
-        function getRoleColor(role) {
-            const colors = {
-                'admin': 'linear-gradient(135deg, var(--primary), var(--accent))',
-                'pendaftaran': 'linear-gradient(135deg, var(--secondary), #34d399)',
-                'heald': 'linear-gradient(135deg, var(--warning), #fbbf24)',
-                'feedback': 'linear-gradient(135deg, #9333ea, #8b5cf6)'
-            };
-            return colors[role] || colors.admin;
-        }
-
-        // Show appropriate section based on role
-        function showRoleSection() {
-            // Hide all sections first
-            document.querySelectorAll('.role-section').forEach(section => {
-                section.style.display = 'none';
-            });
-            
-            // Show appropriate section
-            document.getElementById(`${currentUser.role}Section`).style.display = 'block';
         }
 
         // Logout
         function logout() {
             if (confirm('Yakin ingin logout?')) {
                 localStorage.removeItem('medicare_auth');
-                currentUser = null;
                 showAuthPage();
                 showNotification('Anda telah logout', 'info');
             }
         }
 
-        // ==================== ADMIN FUNCTIONS ====================
-        // Generate visitor ID
-        function generateVisitorId() {
+        // ==================== PATIENT MANAGEMENT ====================
+        // Generate patient ID
+        function generatePatientId() {
             const year = new Date().getFullYear();
             const month = (new Date().getMonth() + 1).toString().padStart(2, '0');
-            const day = new Date().getDate().toString().padStart(2, '0');
-            const paddedNumber = currentVisitorId.toString().padStart(4, '0');
-            const id = `V-${year}${month}${day}-${paddedNumber}`;
-            document.getElementById('visitorId').value = id;
+            const paddedNumber = currentPatientId.toString().padStart(4, '0');
+            const id = `P-${year}${month}-${paddedNumber}`;
+            document.getElementById('patientId').value = id;
             return id;
         }
 
-        // Save visitor (admin)
-        function saveVisitor(e) {
+        // Save patient
+        function savePatient(e) {
             e.preventDefault();
             
-            const visitorId = document.getElementById('visitorId').value;
-            const existingIndex = visitors.findIndex(v => v.id === visitorId);
+            if (!isAuthenticated) {
+                showNotification('Harap login terlebih dahulu', 'error');
+                return;
+            }
+
+            const patientId = document.getElementById('patientId').value;
+            const existingIndex = patients.findIndex(p => p.id === patientId);
             
-            const visitor = {
-                id: visitorId,
+            const patient = {
+                id: patientId,
                 name: document.getElementById('fullName').value,
-                ktpNumber: document.getElementById('ktpNumber').value,
+                birthDate: document.getElementById('birthDate').value,
                 gender: document.getElementById('gender').value,
                 phone: document.getElementById('phone').value,
                 email: document.getElementById('email').value || null,
-                visitorType: document.getElementById('visitorType').value,
-                purpose: document.getElementById('purpose').value,
-                patientName: document.getElementById('patientName').value || null,
-                patientRoom: document.getElementById('patientRoom').value || null,
-                contactPerson: document.getElementById('contactPerson').value || null,
-                department: document.getElementById('department').value || null,
-                checkInTime: document.getElementById('checkInTime').value,
-                checkOutTime: document.getElementById('checkOutTime').value || null,
-                vehicleNumber: document.getElementById('vehicleNumber').value || null,
+                address: document.getElementById('address').value || null,
+                diagnosis: document.getElementById('diagnosis').value,
+                medications: document.getElementById('medications').value || null,
                 status: document.getElementById('status').value,
-                registeredBy: currentUser.username,
+                doctor: document.getElementById('doctor').value,
+                admissionDate: document.getElementById('admissionDate').value || null,
+                roomNumber: document.getElementById('roomNumber').value || null,
                 registrationDate: new Date().toISOString(),
                 lastUpdated: new Date().toISOString()
             };
 
             if (existingIndex !== -1) {
-                visitors[existingIndex] = visitor;
-                showNotification('Data pengunjung berhasil diperbarui', 'success');
+                // Update existing
+                patients[existingIndex] = patient;
+                showNotification('Data pasien berhasil diperbarui', 'success');
             } else {
-                visitors.push(visitor);
-                currentVisitorId++;
-                showNotification('Pengunjung baru berhasil ditambahkan', 'success');
+                // Add new
+                patients.push(patient);
+                currentPatientId++;
+                showNotification('Pasien baru berhasil ditambahkan', 'success');
             }
 
-            localStorage.setItem('medicare_visitors', JSON.stringify(visitors));
-            resetForm();
-            loadVisitors();
+            // Save to localStorage
+            localStorage.setItem('LazuardiRS_patients', JSON.stringify(patients));
             
+            // Reset form and refresh
+            resetForm();
+            loadPatients();
+            
+            // Scroll to list on mobile
             if (window.innerWidth < 768) {
                 document.querySelector('.card:last-child').scrollIntoView({ behavior: 'smooth' });
             }
         }
 
-        // Reset form (admin)
+        // Reset form
         function resetForm() {
-            generateVisitorId();
+            generatePatientId();
             document.getElementById('fullName').value = '';
-            document.getElementById('ktpNumber').value = '';
+            document.getElementById('birthDate').value = '';
             document.getElementById('gender').value = '';
             document.getElementById('phone').value = '';
             document.getElementById('email').value = '';
-            document.getElementById('visitorType').value = '';
-            document.getElementById('purpose').value = '';
-            document.getElementById('patientName').value = '';
-            document.getElementById('patientRoom').value = '';
-            document.getElementById('contactPerson').value = '';
-            document.getElementById('department').value = '';
-            
-            const now = new Date();
-            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-            document.getElementById('checkInTime').value = localDateTime;
-            
-            document.getElementById('checkOutTime').value = '';
-            document.getElementById('vehicleNumber').value = '';
-            document.getElementById('status').value = 'Sedang Berkunjung';
+            document.getElementById('address').value = '';
+            document.getElementById('diagnosis').value = '';
+            document.getElementById('medications').value = '';
+            document.getElementById('status').value = 'Rawat Jalan';
+            document.getElementById('doctor').value = '';
+            document.getElementById('admissionDate').valueAsDate = new Date();
+            document.getElementById('roomNumber').value = '';
         }
 
-        // Load visitors (admin)
-        function loadVisitors() {
+        // Load patients
+        function loadPatients() {
             const searchInput = document.getElementById('searchInput');
             const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
             
-            let filteredVisitors = visitors.filter(visitor => {
+            let filteredPatients = patients.filter(patient => {
                 const matchesSearch = !searchTerm || 
-                    visitor.name.toLowerCase().includes(searchTerm) ||
-                    visitor.id.toLowerCase().includes(searchTerm) ||
-                    visitor.purpose.toLowerCase().includes(searchTerm) ||
-                    (visitor.patientName && visitor.patientName.toLowerCase().includes(searchTerm));
+                    patient.name.toLowerCase().includes(searchTerm) ||
+                    patient.id.toLowerCase().includes(searchTerm) ||
+                    patient.diagnosis.toLowerCase().includes(searchTerm);
                 
                 const matchesFilter = currentFilter === 'all' || 
-                    (currentFilter === 'visiting' && visitor.status === 'Sedang Berkunjung') ||
-                    (currentFilter === 'family' && visitor.visitorType === 'Keluarga Pasien') ||
-                    (currentFilter === 'consultation' && visitor.purpose === 'Konsultasi Dokter');
+                    (currentFilter === 'inpatient' && patient.status === 'Rawat Inap') ||
+                    (currentFilter === 'outpatient' && patient.status === 'Rawat Jalan') ||
+                    (currentFilter === 'emergency' && patient.status === 'Darurat');
                 
                 return matchesSearch && matchesFilter;
             });
 
-            renderVisitorTable(filteredVisitors);
-            updateAdminStatistics();
+            renderPatientTable(filteredPatients);
+            updateStatistics();
         }
 
-        // Filter visitors (admin)
-        function filterVisitors() {
-            loadVisitors();
+        // Filter patients
+        function filterPatients() {
+            loadPatients();
         }
 
-        // Refresh list (admin)
+        // Refresh list
         function refreshList() {
-            loadVisitors();
-            showNotification('Daftar pengunjung diperbarui', 'info');
+            loadPatients();
+            showNotification('Daftar pasien diperbarui', 'info');
         }
 
-        // Render visitor table (admin)
-        function renderVisitorTable(visitorsList) {
-            const tbody = document.getElementById('visitorTableBody');
-            const countElement = document.getElementById('visitorCount');
+        // Render patient table
+        function renderPatientTable(patientsList) {
+            const tbody = document.getElementById('patientTableBody');
+            const countElement = document.getElementById('patientCount');
             
-            if (visitorsList.length === 0) {
+            if (patientsList.length === 0) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="6" style="text-align: center; padding: 40px 16px; color: var(--gray);">
                             <i class="fas fa-user-slash" style="font-size: 40px; margin-bottom: 16px; display: block; opacity: 0.5;"></i>
-                            Tidak ada data pengunjung
+                            Tidak ada data pasien
                             ${document.getElementById('searchInput').value ? '<br><small style="font-size: 13px;">Coba kata kunci lain</small>' : ''}
                         </td>
                     </tr>
                 `;
-                if (countElement) countElement.textContent = '0 pengunjung ditemukan';
+                if (countElement) countElement.textContent = '0 pasien ditemukan';
                 return;
             }
 
-            tbody.innerHTML = visitorsList.map(visitor => {
-                const checkInTime = formatDateTime(visitor.checkInTime);
-                const statusBadge = getStatusBadge(visitor.status, visitor.visitorType);
+            tbody.innerHTML = patientsList.map(patient => {
+                const age = calculateAge(patient.birthDate);
+                const statusBadge = getStatusBadge(patient.status);
                 
+                // Truncate long text for mobile
                 const name = window.innerWidth < 640 ? 
-                    (visitor.name.length > 15 ? visitor.name.substring(0, 12) + '...' : visitor.name) : 
-                    visitor.name;
+                    (patient.name.length > 15 ? patient.name.substring(0, 12) + '...' : patient.name) : 
+                    patient.name;
                 
-                const purpose = window.innerWidth < 640 ? 
-                    (visitor.purpose.length > 20 ? visitor.purpose.substring(0, 17) + '...' : visitor.purpose) : 
-                    visitor.purpose;
+                const diagnosis = window.innerWidth < 640 ? 
+                    (patient.diagnosis.length > 20 ? patient.diagnosis.substring(0, 17) + '...' : patient.diagnosis) : 
+                    patient.diagnosis;
                 
                 return `
                     <tr>
-                        <td><strong>${visitor.id}</strong></td>
+                        <td><strong>${patient.id}</strong></td>
                         <td>${name}</td>
-                        <td>${purpose}</td>
-                        <td>${checkInTime}</td>
+                        <td>${age} tahun</td>
+                        <td>${diagnosis}</td>
                         <td>${statusBadge}</td>
                         <td>
                             <div class="action-buttons">
-                                <button class="btn-action btn-view" onclick="showVisitorDetail('${visitor.id}')" title="Lihat detail">
+                                <button class="btn-action btn-view" onclick="showPatientDetail('${patient.id}')" title="Lihat detail">
                                     <i class="fas fa-eye"></i>
                                     <span class="desktop-only">Lihat</span>
                                 </button>
-                                <button class="btn-action btn-edit" onclick="editVisitor('${visitor.id}')" title="Edit data">
+                                <button class="btn-action btn-edit" onclick="editPatient('${patient.id}')" title="Edit data">
                                     <i class="fas fa-edit"></i>
                                     <span class="desktop-only">Edit</span>
                                 </button>
-                                <button class="btn-action btn-delete" onclick="deleteVisitor('${visitor.id}')" title="Hapus data">
+                                <button class="btn-action btn-delete" onclick="deletePatient('${patient.id}')" title="Hapus data">
                                     <i class="fas fa-trash"></i>
                                     <span class="desktop-only">Hapus</span>
                                 </button>
@@ -2330,531 +1866,228 @@
                 `;
             }).join('');
             
-            if (countElement) countElement.textContent = `${visitorsList.length} pengunjung ditemukan`;
+            if (countElement) countElement.textContent = `${patientsList.length} pasien ditemukan`;
         }
 
-        // Update admin statistics
-        function updateAdminStatistics() {
-            document.getElementById('totalVisitors').textContent = visitors.length;
-            document.getElementById('familyCount').textContent = visitors.filter(v => v.visitorType === 'Keluarga Pasien').length;
-            document.getElementById('feedbackCount').textContent = feedbacks.length;
-            document.getElementById('activeCount').textContent = visitors.filter(v => v.status === 'Sedang Berkunjung').length;
-        }
-
-        // ==================== PENDAFTARAN FUNCTIONS ====================
-        // Generate pendaftaran ID
-        function generatePendaftaranId() {
-            const year = new Date().getFullYear();
-            const month = (new Date().getMonth() + 1).toString().padStart(2, '0');
-            const day = new Date().getDate().toString().padStart(2, '0');
-            const random = Math.floor(1000 + Math.random() * 9000);
-            const id = `D-${year}${month}${day}-${random}`;
-            document.getElementById('pendaftaranId').value = id;
-            return id;
-        }
-
-        // Save pendaftaran
-        function savePendaftaran(e) {
-            e.preventDefault();
+        // Calculate age
+        function calculateAge(birthDate) {
+            const birth = new Date(birthDate);
+            const today = new Date();
+            let age = today.getFullYear() - birth.getFullYear();
+            const monthDiff = today.getMonth() - birth.getMonth();
             
-            const visitorId = document.getElementById('pendaftaranId').value;
-            
-            const visitor = {
-                id: visitorId,
-                name: document.getElementById('pendaftaranName').value,
-                phone: document.getElementById('pendaftaranPhone').value,
-                purpose: document.getElementById('pendaftaranPurpose').value,
-                patientName: document.getElementById('pendaftaranPatient').value,
-                patientRoom: document.getElementById('pendaftaranRoom').value,
-                visitorType: 'Keluarga Pasien',
-                status: 'Sedang Berkunjung',
-                checkInTime: new Date().toISOString(),
-                registeredBy: currentUser.username,
-                registrationDate: new Date().toISOString(),
-                lastUpdated: new Date().toISOString()
-            };
-
-            visitors.push(visitor);
-            currentVisitorId++;
-            localStorage.setItem('medicare_visitors', JSON.stringify(visitors));
-            
-            showNotification('Pendaftaran pengunjung berhasil disimpan', 'success');
-            resetPendaftaranForm();
-            loadTodayRegistrations();
-        }
-
-        // Reset pendaftaran form
-        function resetPendaftaranForm() {
-            generatePendaftaranId();
-            document.getElementById('pendaftaranName').value = '';
-            document.getElementById('pendaftaranPhone').value = '';
-            document.getElementById('pendaftaranPurpose').value = '';
-            document.getElementById('pendaftaranPatient').value = '';
-            document.getElementById('pendaftaranRoom').value = '';
-        }
-
-        // Load today's registrations
-        function loadTodayRegistrations() {
-            const today = new Date().toISOString().split('T')[0];
-            const todayVisitors = visitors.filter(v => {
-                const visitDate = v.registrationDate.split('T')[0];
-                return visitDate === today && v.registeredBy === currentUser.username;
-            });
-            
-            document.getElementById('todayCount').textContent = todayVisitors.length;
-            
-            const tbody = document.getElementById('todayRegistrations');
-            if (todayVisitors.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" style="text-align: center; padding: 20px; color: var(--gray);">
-                            Belum ada pendaftaran hari ini
-                        </td>
-                    </tr>
-                `;
-                return;
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
             }
             
-            tbody.innerHTML = todayVisitors.map(visitor => {
-                const time = formatDateTime(visitor.checkInTime).split(' ')[1];
-                return `
-                    <tr>
-                        <td><strong>${visitor.id}</strong></td>
-                        <td>${visitor.name}</td>
-                        <td>${visitor.purpose}</td>
-                        <td>${time}</td>
-                        <td><span class="badge badge-visitor">${visitor.status}</span></td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // ==================== HEALD FUNCTIONS ====================
-        // Load heald visitors
-        function loadHealdVisitors() {
-            const activeVisitors = visitors.filter(v => v.status === 'Sedang Berkunjung');
-            
-            document.getElementById('activeVisitorsCount').textContent = activeVisitors.length;
-            document.getElementById('familyVisitorsCount').textContent = 
-                activeVisitors.filter(v => v.visitorType === 'Keluarga Pasien').length;
-            
-            renderHealdTable(activeVisitors);
-        }
-
-        // Render heald table
-        function renderHealdTable(visitorsList) {
-            const tbody = document.getElementById('healdTableBody');
-            
-            if (visitorsList.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" style="text-align: center; padding: 40px 16px; color: var(--gray);">
-                            <i class="fas fa-user-check" style="font-size: 40px; margin-bottom: 16px; display: block; opacity: 0.5;"></i>
-                            Tidak ada pengunjung yang sedang berkunjung
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-            
-            tbody.innerHTML = visitorsList.map(visitor => {
-                const checkInTime = formatDateTime(visitor.checkInTime).split(' ')[1];
-                return `
-                    <tr>
-                        <td><strong>${visitor.id}</strong></td>
-                        <td>${visitor.name}</td>
-                        <td>${visitor.patientName || '-'}</td>
-                        <td>${visitor.patientRoom || '-'}</td>
-                        <td>${checkInTime}</td>
-                        <td>
-                            <button class="btn-action btn-secondary" onclick="markVisitorDone('${visitor.id}')">
-                                <i class="fas fa-check"></i> Selesai
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // Filter heald visitors
-        function filterHealdVisitors() {
-            const searchTerm = document.getElementById('healdSearch').value.toLowerCase();
-            const activeVisitors = visitors.filter(v => 
-                v.status === 'Sedang Berkunjung' && 
-                (v.name.toLowerCase().includes(searchTerm) || 
-                 (v.patientName && v.patientName.toLowerCase().includes(searchTerm)))
-            );
-            renderHealdTable(activeVisitors);
-        }
-
-        // Mark visitor as done
-        function markVisitorDone(visitorId) {
-            const visitorIndex = visitors.findIndex(v => v.id === visitorId);
-            if (visitorIndex !== -1) {
-                visitors[visitorIndex].status = 'Selesai';
-                visitors[visitorIndex].checkOutTime = new Date().toISOString();
-                visitors[visitorIndex].lastUpdated = new Date().toISOString();
-                
-                localStorage.setItem('medicare_visitors', JSON.stringify(visitors));
-                loadHealdVisitors();
-                showNotification('Pengunjung telah ditandai selesai', 'success');
-            }
-        }
-
-        // Refresh heald list
-        function refreshHealdList() {
-            loadHealdVisitors();
-            showNotification('Daftar pengunjung aktif diperbarui', 'info');
-        }
-
-        // ==================== FEEDBACK FUNCTIONS ====================
-        // Set rating
-        function setRating(rating) {
-            document.querySelectorAll('.star').forEach((star, index) => {
-                if (index < rating) {
-                    star.classList.add('active');
-                    star.textContent = '★';
-                } else {
-                    star.classList.remove('active');
-                    star.textContent = '☆';
-                }
-            });
-            
-            document.getElementById('feedbackRating').value = rating;
-            
-            const ratingTexts = [
-                'Belum ada rating',
-                'Sangat Buruk',
-                'Buruk',
-                'Cukup',
-                'Baik',
-                'Sangat Baik'
-            ];
-            document.getElementById('ratingText').textContent = ratingTexts[rating];
-        }
-
-        // Save feedback
-        function saveFeedback(e) {
-            e.preventDefault();
-            
-            const feedback = {
-                id: 'FB-' + Date.now(),
-                name: document.getElementById('feedbackName').value,
-                phone: document.getElementById('feedbackPhone').value,
-                rating: parseInt(document.getElementById('feedbackRating').value),
-                category: document.getElementById('feedbackCategory').value,
-                message: document.getElementById('feedbackMessage').value,
-                date: new Date().toISOString(),
-                submittedBy: currentUser.username
-            };
-
-            feedbacks.push(feedback);
-            localStorage.setItem('medicare_feedbacks', JSON.stringify(feedbacks));
-            
-            showNotification('Feedback berhasil dikirim', 'success');
-            resetFeedbackForm();
-            loadFeedbacks();
-        }
-
-        // Reset feedback form
-        function resetFeedbackForm() {
-            document.getElementById('feedbackName').value = '';
-            document.getElementById('feedbackPhone').value = '';
-            document.getElementById('feedbackRating').value = '0';
-            document.getElementById('feedbackCategory').value = '';
-            document.getElementById('feedbackMessage').value = '';
-            
-            document.querySelectorAll('.star').forEach(star => {
-                star.classList.remove('active');
-                star.textContent = '☆';
-            });
-            
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            document.getElementById('ratingText').textContent = 'Belum ada rating';
-        }
-
-        // Load feedbacks
-        function loadFeedbacks() {
-            renderFeedbackTable(feedbacks);
-            updateFeedbackCount();
-        }
-
-        // Render feedback table
-        function renderFeedbackTable(feedbacksList) {
-            const tbody = document.getElementById('feedbackTableBody');
-            
-            if (feedbacksList.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" style="text-align: center; padding: 40px 16px; color: var(--gray);">
-                            <i class="fas fa-comment-slash" style="font-size: 40px; margin-bottom: 16px; display: block; opacity: 0.5;"></i>
-                            Belum ada feedback yang masuk
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-            
-            tbody.innerHTML = feedbacksList.map(feedback => {
-                const stars = '★'.repeat(feedback.rating) + '☆'.repeat(5 - feedback.rating);
-                const date = formatDateTime(feedback.date).split(' ')[0];
-                
-                const message = feedback.message.length > 50 ? 
-                    feedback.message.substring(0, 47) + '...' : feedback.message;
-                
-                return `
-                    <tr>
-                        <td>${feedback.name}</td>
-                        <td>
-                            <div style="color: var(--warning); font-size: 16px;">
-                                ${stars}
-                            </div>
-                            <small style="color: var(--gray);">${feedback.rating}/5</small>
-                        </td>
-                        <td><span class="badge badge-feedback">${feedback.category}</span></td>
-                        <td>${message}</td>
-                        <td>${date}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // Filter feedbacks
-        function filterFeedbacks(filter) {
-            let filteredFeedbacks = feedbacks;
-            
-            if (filter === '5') {
-                filteredFeedbacks = feedbacks.filter(f => f.rating === 5);
-            } else if (filter === '4') {
-                filteredFeedbacks = feedbacks.filter(f => f.rating === 4);
-            } else if (filter === '1-3') {
-                filteredFeedbacks = feedbacks.filter(f => f.rating >= 1 && f.rating <= 3);
-            }
-            
-            renderFeedbackTable(filteredFeedbacks);
-            document.getElementById('feedbackCount').textContent = `${filteredFeedbacks.length} feedback ditemukan`;
-        }
-
-        // Update feedback count
-        function updateFeedbackCount() {
-            document.getElementById('feedbackCount').textContent = `${feedbacks.length} feedback ditemukan`;
-        }
-
-        // Refresh feedback list
-        function refreshFeedbackList() {
-            loadFeedbacks();
-            showNotification('Daftar feedback diperbarui', 'info');
-        }
-
-        // ==================== COMMON FUNCTIONS ====================
-        // Format date time
-        function formatDateTime(dateTimeString) {
-            if (!dateTimeString) return '-';
-            const date = new Date(dateTimeString);
-            return date.toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
+            return age;
         }
 
         // Get status badge
-        function getStatusBadge(status, visitorType) {
+        function getStatusBadge(status) {
             const badges = {
-                'Sedang Berkunjung': 'badge-visitor',
-                'Selesai': 'badge-family',
-                'Dibatalkan': 'badge-emergency',
-                'Keluarga Pasien': 'badge-family',
-                'Tamu Konsultasi': 'badge-consultation',
-                'Staf Medis': 'badge-staff'
+                'Rawat Inap': 'badge-inpatient',
+                'Rawat Jalan': 'badge-outpatient',
+                'Darurat': 'badge-emergency',
+                'Pulang': 'badge-discharged'
             };
             
-            let badgeClass = badges[status] || badges[visitorType] || 'badge-visitor';
-            
-            return `<span class="badge ${badgeClass}">
+            return `<span class="badge ${badges[status] || ''}">
                 <i class="fas fa-circle" style="font-size: 8px;"></i>
                 ${window.innerWidth < 640 ? status.substring(0, 3) + '.' : status}
             </span>`;
         }
 
-        // Show visitor detail
-        function showVisitorDetail(visitorId) {
-            const visitor = visitors.find(v => v.id === visitorId);
-            if (!visitor) return;
+        // Show patient detail
+        function showPatientDetail(patientId) {
+            const patient = patients.find(p => p.id === patientId);
+            if (!patient) return;
 
-            selectedVisitorId = visitorId;
-            const regDate = new Date(visitor.registrationDate).toLocaleDateString('id-ID');
-            const lastUpdated = new Date(visitor.lastUpdated).toLocaleString('id-ID');
-            const checkInTime = formatDateTime(visitor.checkInTime);
-            const checkOutTime = visitor.checkOutTime ? formatDateTime(visitor.checkOutTime) : 'Masih di dalam';
+            selectedPatientId = patientId;
+            const age = calculateAge(patient.birthDate);
+            const regDate = new Date(patient.registrationDate).toLocaleDateString('id-ID');
+            const lastUpdated = new Date(patient.lastUpdated).toLocaleString('id-ID');
 
+            // Responsive modal content
             const isMobile = window.innerWidth < 768;
             const gridCols = isMobile ? '1fr' : '1fr 1fr';
             const gap = isMobile ? '12px' : '16px';
 
-            document.getElementById('visitorDetailContent').innerHTML = `
+            document.getElementById('patientDetailContent').innerHTML = `
                 <div style="display: grid; grid-template-columns: ${gridCols}; gap: ${gap}; margin-bottom: 24px;">
-                    <div><strong>ID Pengunjung:</strong><br>${visitor.id}</div>
+                    <div><strong>ID Pasien:</strong><br>${patient.id}</div>
                     <div><strong>Tanggal Daftar:</strong><br>${regDate}</div>
                     
-                    <div><strong>Nama Lengkap:</strong><br>${visitor.name}</div>
-                    ${visitor.ktpNumber ? `<div><strong>No. KTP:</strong><br>${visitor.ktpNumber}</div>` : ''}
+                    <div><strong>Nama Lengkap:</strong><br>${patient.name}</div>
+                    <div><strong>Usia:</strong><br>${age} tahun</div>
                     
-                    ${visitor.gender ? `<div><strong>Jenis Kelamin:</strong><br>${visitor.gender}</div>` : ''}
-                    <div><strong>Telepon:</strong><br>${visitor.phone}</div>
+                    <div><strong>Jenis Kelamin:</strong><br>${patient.gender}</div>
+                    <div><strong>Telepon:</strong><br>${patient.phone}</div>
                     
-                    ${visitor.email ? `<div><strong>Email:</strong><br>${visitor.email}</div>` : ''}
-                    <div><strong>Jenis Pengunjung:</strong><br>${visitor.visitorType}</div>
+                    ${patient.email ? `<div><strong>Email:</strong><br>${patient.email}</div>` : ''}
+                    ${patient.address ? `<div><strong>Alamat:</strong><br>${patient.address}</div>` : ''}
                     
-                    <div><strong>Tujuan:</strong><br>${visitor.purpose}</div>
-                    ${visitor.patientName ? `<div><strong>Pasien yang Dijenguk:</strong><br>${visitor.patientName}</div>` : ''}
+                    <div><strong>Diagnosis:</strong><br>${patient.diagnosis}</div>
+                    <div><strong>Status:</strong><br>${getStatusBadge(patient.status)}</div>
                     
-                    ${visitor.patientRoom ? `<div><strong>Kamar Pasien:</strong><br>${visitor.patientRoom}</div>` : ''}
-                    ${visitor.contactPerson ? `<div><strong>Dokter/Staf:</strong><br>${visitor.contactPerson}</div>` : ''}
+                    ${patient.medications ? `<div><strong>Obat:</strong><br>${patient.medications}</div>` : ''}
+                    <div><strong>Dokter:</strong><br>${patient.doctor}</div>
                     
-                    ${visitor.department ? `<div><strong>Departemen:</strong><br>${visitor.department}</div>` : ''}
-                    <div><strong>Waktu Masuk:</strong><br>${checkInTime}</div>
-                    
-                    <div><strong>Waktu Keluar:</strong><br>${checkOutTime}</div>
-                    ${visitor.vehicleNumber ? `<div><strong>No. Kendaraan:</strong><br>${visitor.vehicleNumber}</div>` : ''}
-                    
-                    <div><strong>Status:</strong><br>${getStatusBadge(visitor.status, visitor.visitorType)}</div>
-                    <div><strong>Didaftarkan oleh:</strong><br>${visitor.registeredBy || 'Admin'}</div>
+                    ${patient.roomNumber ? `<div><strong>Kamar:</strong><br>${patient.roomNumber}</div>` : ''}
+                    ${patient.admissionDate ? `<div><strong>Tanggal Masuk:</strong><br>${patient.admissionDate}</div>` : ''}
                 </div>
                 <div style="background: var(--light); padding: 12px; border-radius: 8px; margin-top: 16px;">
                     <small style="color: var(--gray); font-size: 12px;">
                         <i class="fas fa-history"></i> Terakhir update: ${lastUpdated}
                     </small>
                 </div>
+                ${isMobile ? `
+                <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-action btn-edit" onclick="editPatient('${patientId}'); closeModal('patientModal')" style="flex: 1;">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn-action btn-delete" onclick="deletePatient('${patientId}'); closeModal('patientModal')" style="flex: 1;">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </div>
+                ` : ''}
             `;
 
-            openModal('visitorModal');
+            openModal('patientModal');
         }
 
-        // Edit visitor (admin only)
-        function editVisitor(visitorId) {
-            if (currentUser.role !== 'admin') {
-                showNotification('Hanya admin yang dapat mengedit data', 'error');
-                return;
-            }
+        // Edit patient
+        function editPatient(patientId) {
+            const patient = patients.find(p => p.id === patientId);
+            if (!patient) return;
 
-            const visitor = visitors.find(v => v.id === visitorId);
-            if (!visitor) return;
-
-            // Fill form with visitor data
-            document.getElementById('visitorId').value = visitor.id;
-            document.getElementById('fullName').value = visitor.name;
-            document.getElementById('ktpNumber').value = visitor.ktpNumber || '';
-            document.getElementById('gender').value = visitor.gender || '';
-            document.getElementById('phone').value = visitor.phone;
-            document.getElementById('email').value = visitor.email || '';
-            document.getElementById('visitorType').value = visitor.visitorType;
-            document.getElementById('purpose').value = visitor.purpose;
-            document.getElementById('patientName').value = visitor.patientName || '';
-            document.getElementById('patientRoom').value = visitor.patientRoom || '';
-            document.getElementById('contactPerson').value = visitor.contactPerson || '';
-            document.getElementById('department').value = visitor.department || '';
-            document.getElementById('checkInTime').value = visitor.checkInTime;
-            document.getElementById('checkOutTime').value = visitor.checkOutTime || '';
-            document.getElementById('vehicleNumber').value = visitor.vehicleNumber || '';
-            document.getElementById('status').value = visitor.status;
+            // Fill form with patient data
+            document.getElementById('patientId').value = patient.id;
+            document.getElementById('fullName').value = patient.name;
+            document.getElementById('birthDate').value = patient.birthDate;
+            document.getElementById('gender').value = patient.gender;
+            document.getElementById('phone').value = patient.phone;
+            document.getElementById('email').value = patient.email || '';
+            document.getElementById('address').value = patient.address || '';
+            document.getElementById('diagnosis').value = patient.diagnosis;
+            document.getElementById('medications').value = patient.medications || '';
+            document.getElementById('status').value = patient.status;
+            document.getElementById('doctor').value = patient.doctor;
+            document.getElementById('admissionDate').value = patient.admissionDate || '';
+            document.getElementById('roomNumber').value = patient.roomNumber || '';
 
             // Scroll to form on mobile
             if (window.innerWidth < 768) {
                 document.querySelector('.card:first-child').scrollIntoView({ behavior: 'smooth' });
             }
             
-            showNotification(`Data ${visitor.name} telah dimuat ke form`, 'info');
+            showNotification(`Data ${patient.name} telah dimuat ke form`, 'info');
         }
 
-        // Delete visitor (admin only)
-        function deleteVisitor(visitorId) {
-            if (currentUser.role !== 'admin') {
-                showNotification('Hanya admin yang dapat menghapus data', 'error');
-                return;
-            }
+        // Delete patient
+        function deletePatient(patientId) {
+            if (!confirm('Hapus data pasien ini?')) return;
+            
+            patients = patients.filter(p => p.id !== patientId);
+            localStorage.setItem('medicare_patients', JSON.stringify(patients));
+            currentPatientId = patients.length + 1;
+            loadPatients();
+            generatePatientId();
+            showNotification('Data pasien berhasil dihapus', 'success');
+        }
 
-            if (!confirm('Hapus data pengunjung ini?')) return;
+        // Update statistics
+        function updateStatistics() {
+            const totalPatients = document.getElementById('totalPatients');
+            const inpatientCount = document.getElementById('inpatientCount');
+            const outpatientCount = document.getElementById('outpatientCount');
+            const emergencyCount = document.getElementById('emergencyCount');
             
-            visitors = visitors.filter(v => v.id !== visitorId);
-            localStorage.setItem('medicare_visitors', JSON.stringify(visitors));
-            currentVisitorId = visitors.length + 1;
-            
-            if (currentUser.role === 'admin') {
-                loadVisitors();
-                generateVisitorId();
-            }
-            
-            showNotification('Data pengunjung berhasil dihapus', 'success');
+            if (totalPatients) totalPatients.textContent = patients.length;
+            if (inpatientCount) inpatientCount.textContent = patients.filter(p => p.status === 'Rawat Inap').length;
+            if (outpatientCount) outpatientCount.textContent = patients.filter(p => p.status === 'Rawat Jalan').length;
+            if (emergencyCount) emergencyCount.textContent = patients.filter(p => p.status === 'Darurat').length;
         }
 
         // Load sample data
         function loadSampleData() {
-            if (currentUser.role !== 'admin') {
-                showNotification('Hanya admin yang dapat menggunakan fitur ini', 'error');
-                return;
-            }
-
-            const sampleVisitors = [
+            const samplePatients = [
                 {
-                    id: "V-20240115-0001",
+                    id: "P-202401-0001",
                     name: "Ahmad Santoso",
-                    ktpNumber: "3273011503850001",
+                    birthDate: "1985-03-15",
                     gender: "Laki-laki",
                     phone: "081234567890",
                     email: "ahmad@email.com",
-                    visitorType: "Keluarga Pasien",
-                    purpose: "Menjenguk Pasien",
-                    patientName: "Siti Rahayu",
-                    patientRoom: "B-205",
-                    contactPerson: "Dr. Budi",
-                    department: "Rawat Inap",
-                    checkInTime: "2024-01-15T14:30",
-                    checkOutTime: "2024-01-15T16:00",
-                    vehicleNumber: "B 1234 ABC",
-                    status: "Selesai",
-                    registeredBy: "admin",
+                    address: "Jl. Merdeka No. 123, Jakarta",
+                    diagnosis: "Hipertensi Stage 2",
+                    medications: "Amlodipine 5mg",
+                    status: "Rawat Jalan",
+                    doctor: "Dr. Ahmad Wijaya, Sp.PD",
+                    admissionDate: "2024-01-15",
+                    roomNumber: "",
+                    registrationDate: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString()
+                },
+                {
+                    id: "P-202401-0002",
+                    name: "Siti Rahmawati",
+                    birthDate: "1992-08-22",
+                    gender: "Perempuan",
+                    phone: "082345678901",
+                    email: "siti@email.com",
+                    address: "Jl. Sudirman No. 45, Bandung",
+                    diagnosis: "Diabetes Mellitus Tipe 2",
+                    medications: "Metformin 500mg",
+                    status: "Rawat Inap",
+                    doctor: "Dr. Siti Rahayu, Sp.OG",
+                    admissionDate: "2024-01-18",
+                    roomNumber: "B-205",
+                    registrationDate: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString()
+                },
+                {
+                    id: "P-202401-0003",
+                    name: "Budi Hidayat",
+                    birthDate: "1978-12-10",
+                    gender: "Laki-laki",
+                    phone: "083456789012",
+                    email: "budi@email.com",
+                    address: "Jl. Gatot Subroto No. 78, Surabaya",
+                    diagnosis: "Appendicitis Akut",
+                    medications: "Cefixime 400mg",
+                    status: "Darurat",
+                    doctor: "Dr. Budi Santoso, Sp.B",
+                    admissionDate: "2024-01-20",
+                    roomNumber: "ICU-03",
                     registrationDate: new Date().toISOString(),
                     lastUpdated: new Date().toISOString()
                 }
             ];
 
-            visitors = [...visitors, ...sampleVisitors];
-            localStorage.setItem('medicare_visitors', JSON.stringify(visitors));
-            currentVisitorId = visitors.length + 1;
-            
-            if (currentUser.role === 'admin') {
-                loadVisitors();
-                generateVisitorId();
-            }
+            patients = samplePatients;
+            localStorage.setItem('LazuardiRS_patients', JSON.stringify(patients));
+            currentPatientId = patients.length + 1;
+            loadPatients();
+            generatePatientId();
             
             showNotification('Data contoh berhasil dimuat', 'success');
         }
 
-        // Export data (admin only)
+        // Export data
         function exportData() {
-            if (currentUser.role !== 'admin') {
-                showNotification('Hanya admin yang dapat mengekspor data', 'error');
-                return;
-            }
-
-            if (visitors.length === 0) {
+            if (patients.length === 0) {
                 showNotification('Tidak ada data untuk diekspor', 'warning');
                 return;
             }
 
-            const dataStr = JSON.stringify(visitors, null, 2);
+            const dataStr = JSON.stringify(patients, null, 2);
             const dataBlob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(dataBlob);
 
             const a = document.createElement('a');
             a.href = url;
-            a.download = `medicare_pengunjung_${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `LazuardiRS_pasien_${new Date().toISOString().split('T')[0]}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -2867,6 +2100,7 @@
             const modal = document.getElementById(modalId);
             if (modal) {
                 modal.style.display = 'flex';
+                // Prevent body scroll on mobile when modal is open
                 if (window.innerWidth < 768) {
                     document.body.style.overflow = 'hidden';
                 }
@@ -2877,6 +2111,7 @@
             const modal = document.getElementById(modalId);
             if (modal) {
                 modal.style.display = 'none';
+                // Restore body scroll
                 document.body.style.overflow = 'auto';
             }
         }
@@ -2897,6 +2132,7 @@
                 info: 'fa-info-circle'
             };
 
+            // Remove existing notifications
             document.querySelectorAll('.notification').forEach(n => n.remove());
 
             const notification = document.createElement('div');
@@ -2933,6 +2169,7 @@
                 setTimeout(() => notification.remove(), 300);
             }, 3000);
 
+            // Add animation styles if not already added
             if (!document.getElementById('notification-styles')) {
                 const style = document.createElement('style');
                 style.id = 'notification-styles';
@@ -2975,13 +2212,13 @@
 
         // Handle back button on mobile
         window.addEventListener('popstate', function() {
-            const modal = document.querySelector('.modal[style*="display: flex"]');
+            const modal = document.querySe8lector('.modal[style*="display: flex"]');
             if (modal) {
                 closeModal(modal.id);
             }
         });
 
-        // Touch event improvements
+        // Touch event improvements for mobile
         document.addEventListener('touchstart', function() {}, {passive: true});
     </script>
 </body>
