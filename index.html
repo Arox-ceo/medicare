@@ -368,100 +368,61 @@
             padding: 24px 0 40px;
         }
 
-        /* STATS GRID - Responsive */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        /* Mobile stats */
-        @media (max-width: 640px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-        }
-
-        /* Tablet stats */
-        @media (min-width: 640px) and (max-width: 1024px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .stat-card {
+        /* JUMLAH PASIEN SAJA - FULL WIDTH */
+        .single-stat-container {
             background: white;
             border-radius: var(--border-radius);
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            box-shadow: var(--card-shadow);
-            transition: var(--transition);
-            border: 1px solid var(--gray-light);
-        }
-
-        /* Mobile stat card */
-        @media (max-width: 640px) {
-            .stat-card {
-                padding: 16px;
-                gap: 12px;
-            }
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
+            padding: 40px 32px;
+            margin-bottom: 32px;
             box-shadow: var(--card-shadow-hover);
-        }
-
-        .stat-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            color: white;
-            flex-shrink: 0;
-        }
-
-        /* Mobile icon sizing */
-        @media (max-width: 640px) {
-            .stat-icon {
-                width: 48px;
-                height: 48px;
-                font-size: 20px;
-            }
-        }
-
-        .stat-content {
-            flex: 1;
-            min-width: 0; /* Prevent overflow */
-        }
-
-        .stat-value {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--dark);
-            line-height: 1.2;
+            border: 2px solid var(--primary-light);
+            text-align: center;
+            position: relative;
             overflow: hidden;
-            text-overflow: ellipsis;
         }
 
-        /* Mobile stat value */
-        @media (max-width: 640px) {
-            .stat-value {
-                font-size: 22px;
+        .single-stat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .single-stat-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+            text-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .single-stat-number {
+                font-size: 56px;
             }
         }
 
-        .stat-label {
+        @media (max-width: 640px) {
+            .single-stat-number {
+                font-size: 48px;
+            }
+        }
+
+        .single-stat-label {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .single-stat-subtitle {
             font-size: 14px;
             color: var(--gray);
-            margin-top: 4px;
+            opacity: 0.8;
         }
 
         /* ===== DASHBOARD LAYOUT ===== */
@@ -1169,47 +1130,12 @@
         <!-- MAIN CONTENT -->
         <div class="container">
             <div class="main-content">
-                <!-- STATS -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary), #60a5fa);">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-value" id="totalPatients">0</div>
-                            <div class="stat-label">Total Pasien</div>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary), #34d399);">
-                            <i class="fas fa-bed"></i>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-value" id="inpatientCount">0</div>
-                            <div class="stat-label">Rawat Inap</div>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--warning), #fbbf24);">
-                            <i class="fas fa-stethoscope"></i>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-value" id="outpatientCount">0</div>
-                            <div class="stat-label">Rawat Jalan</div>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background: linear-gradient(135deg, var(--danger), #f87171);">
-                            <i class="fas fa-ambulance"></i>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-value" id="emergencyCount">0</div>
-                            <div class="stat-label">Kasus Darurat</div>
-                        </div>
-                    </div>
+                <!-- JUMLAH PASIEN SAJA -->
+                <div class="single-stat-container">
+                    <i class="fas fa-users" style="font-size: 48px; color: var(--primary); opacity: 0.8;"></i>
+                    <div class="single-stat-number" id="totalPatients">0</div>
+                    <div class="single-stat-label">Total Pasien Terdaftar</div>
+                    <div class="single-stat-subtitle">Sistem Manajemen Pasien Lazuardi GCS RS</div>
                 </div>
 
                 <!-- DASHBOARD -->
@@ -1505,8 +1431,8 @@
     <script>
         // ==================== AUTH SYSTEM ====================
         const AUTH_CREDENTIALS = {
-            username: 'Admin',
-            password: 'LazAdmin'
+            username: 'admin',
+            password: 'password123'
         };
 
         let isAuthenticated = false;
@@ -1524,12 +1450,10 @@
 
         // Setup responsive behaviors
         function setupResponsiveBehaviors() {
-            // Handle orientation changes
             window.addEventListener('orientationchange', function() {
                 setTimeout(adjustLayoutForScreen, 100);
             });
             
-            // Handle window resize
             window.addEventListener('resize', function() {
                 clearTimeout(this.resizeTimer);
                 this.resizeTimer = setTimeout(adjustLayoutForScreen, 250);
@@ -1539,9 +1463,7 @@
         function adjustLayoutForScreen() {
             const width = window.innerWidth;
             
-            // Adjust table if needed
             if (width < 768) {
-                // Mobile optimizations
                 document.querySelectorAll('.table th:nth-child(3), .table td:nth-child(3)').forEach(cell => {
                     cell.style.display = 'table-cell';
                 });
@@ -1632,7 +1554,6 @@
             // Handle form input focus for mobile
             document.querySelectorAll('input, select, textarea').forEach(input => {
                 input.addEventListener('focus', function() {
-                    // Scroll element into view on mobile
                     if (window.innerWidth < 768) {
                         setTimeout(() => {
                             this.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1666,7 +1587,6 @@
                 loginSuccess(authData);
             } else {
                 showNotification('Username atau password salah', 'error');
-                // Shake animation
                 const loginForm = document.getElementById('loginForm');
                 loginForm.style.animation = 'shake 0.5s';
                 setTimeout(() => {
@@ -1744,7 +1664,10 @@
             }
 
             // Save to localStorage
-            localStorage.setItem('LazuardiRS_patients', JSON.stringify(patients));
+            localStorage.setItem('medicare_patients', JSON.stringify(patients));
+            
+            // Update total patients count
+            updateTotalPatientsCount();
             
             // Reset form and refresh
             resetForm();
@@ -1773,6 +1696,20 @@
             document.getElementById('roomNumber').value = '';
         }
 
+        // Update total patients count
+        function updateTotalPatientsCount() {
+            const totalPatientsElement = document.getElementById('totalPatients');
+            if (totalPatientsElement) {
+                totalPatientsElement.textContent = patients.length;
+                
+                // Add animation effect
+                totalPatientsElement.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    totalPatientsElement.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }
+
         // Load patients
         function loadPatients() {
             const searchInput = document.getElementById('searchInput');
@@ -1793,7 +1730,6 @@
             });
 
             renderPatientTable(filteredPatients);
-            updateStatistics();
         }
 
         // Filter patients
@@ -1993,20 +1929,8 @@
             currentPatientId = patients.length + 1;
             loadPatients();
             generatePatientId();
+            updateTotalPatientsCount();
             showNotification('Data pasien berhasil dihapus', 'success');
-        }
-
-        // Update statistics
-        function updateStatistics() {
-            const totalPatients = document.getElementById('totalPatients');
-            const inpatientCount = document.getElementById('inpatientCount');
-            const outpatientCount = document.getElementById('outpatientCount');
-            const emergencyCount = document.getElementById('emergencyCount');
-            
-            if (totalPatients) totalPatients.textContent = patients.length;
-            if (inpatientCount) inpatientCount.textContent = patients.filter(p => p.status === 'Rawat Inap').length;
-            if (outpatientCount) outpatientCount.textContent = patients.filter(p => p.status === 'Rawat Jalan').length;
-            if (emergencyCount) emergencyCount.textContent = patients.filter(p => p.status === 'Darurat').length;
         }
 
         // Load sample data
@@ -2066,10 +1990,11 @@
             ];
 
             patients = samplePatients;
-            localStorage.setItem('LazuardiRS_patients', JSON.stringify(patients));
+            localStorage.setItem('medicare_patients', JSON.stringify(patients));
             currentPatientId = patients.length + 1;
             loadPatients();
             generatePatientId();
+            updateTotalPatientsCount();
             
             showNotification('Data contoh berhasil dimuat', 'success');
         }
@@ -2212,7 +2137,7 @@
 
         // Handle back button on mobile
         window.addEventListener('popstate', function() {
-            const modal = document.querySe8lector('.modal[style*="display: flex"]');
+            const modal = document.querySelector('.modal[style*="display: flex"]');
             if (modal) {
                 closeModal(modal.id);
             }
@@ -2220,6 +2145,14 @@
 
         // Touch event improvements for mobile
         document.addEventListener('touchstart', function() {}, {passive: true});
+
+        // Initialize total patients count
+        function initTotalPatientsCount() {
+            updateTotalPatientsCount();
+        }
+
+        // Call initialization
+        initTotalPatientsCount();
     </script>
 </body>
 </html>
